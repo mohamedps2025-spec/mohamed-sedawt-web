@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C++ & Code::Blocks Interactive Academy — Upgraded</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Tajawal for Arabic, Plus Jakarta Sans for English, JetBrains Mono for C++ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* ==========================================================================
+       1. FOUR SWITCHABLE COLOR & DESIGN THEMES (Dark, Light, Colorful, Minimal)
+       ========================================================================== */
+    :root[data-theme="dark"] {
+      --bg-primary: #070b14;
+      --bg-secondary: #0f172a;
+      --bg-card: rgba(15, 23, 42, 0.88);
+      --bg-card-elevated: #1e293b;
+      --bg-card-hover: #243249;
+      --bg-subtle: #0b1220;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.45);
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-tertiary: #2dd4bf;
+      --accent-glow: rgba(56, 189, 248, 0.22);
+      --hero-gradient: radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.18), transparent 45%),
+                       radial-gradient(circle at 85% 80%, rgba(129, 140, 248, 0.18), transparent 45%),
+                       linear-gradient(135deg, #090e1a 0%, #111b33 55%, #090e1a 100%);
+      --badge-bg: rgba(56, 189, 248, 0.14);
+      --badge-text: #7dd3fc;
+      --btn-text: #06101d;
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #f1f5f9;
+      --bg-secondary: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-card-elevated: #f8fafc;
+      --bg-card-hover: #eef2ff;
+      --bg-subtle: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(37, 99, 235, 0.45);
+      --accent-primary: #2563eb;
+      --accent-secondary: #4f46e5;
+      --accent-tertiary: #0d9488;
+      --accent-glow: rgba(37, 99, 235, 0.16);
+      --hero-gradient: radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.12), transparent 45%),
+                       radial-gradient(circle at 85% 80%, rgba(79, 70, 229, 0.12), transparent 45%),
+                       linear-gradient(135deg, #ffffff 0%, #eff6ff 55%, #f8fafc 100%);
+      --badge-bg: #dbeafe;
+      --badge-text: #1d4ed8;
+      --btn-text: #ffffff;
+    }
+
+    :root[data-theme="colorful"] {
+      --bg-primary: #100626;
+      --bg-secondary: #1b0b3d;
+      --bg-card: rgba(33, 14, 74, 0.88);
+      --bg-card-elevated: #2c1361;
+      --bg-card-hover: #38187a;
+      --bg-subtle: #150830;
+      --text-primary: #ffffff;
+      --text-secondary: #e9d5ff;
+      --text-muted: #c084fc;
+      --border-color: rgba(244, 63, 94, 0.25);
+      --border-strong: rgba(6, 182, 212, 0.55);
+      --accent-primary: #f43f5e;
+      --accent-secondary: #06b6d4;
+      --accent-tertiary: #facc15;
+      --accent-glow: rgba(244, 63, 94, 0.28);
+      --hero-gradient: radial-gradient(circle at 12% 20%, rgba(244, 63, 94, 0.32), transparent 45%),
+                       radial-gradient(circle at 88% 75%, rgba(6, 182, 212, 0.28), transparent 45%),
+                       linear-gradient(135deg, #24084d 0%, #58124d 50%, #0b3b54 100%);
+      --badge-bg: rgba(244, 63, 94, 0.22);
+      --badge-text: #fda4af;
+      --btn-text: #ffffff;
+    }
+
+    :root[data-theme="minimal"] {
+      --bg-primary: #f7f7f5;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-elevated: #fafaf9;
+      --bg-card-hover: #f2f2ef;
+      --bg-subtle: #ecece8;
+      --text-primary: #18181b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --border-color: #e4e4e7;
+      --border-strong: #18181b;
+      --accent-primary: #18181b;
+      --accent-secondary: #3f3f46;
+      --accent-tertiary: #52525b;
+      --accent-glow: rgba(24, 24, 27, 0.08);
+      --hero-gradient: linear-gradient(135deg, #ffffff 0%, #f4f4f1 100%);
+      --badge-bg: #e4e4e7;
+      --badge-text: #18181b;
+      --btn-text: #ffffff;
+    }
+
+    /* ==========================================================================
+       2. TYPOGRAPHY, SMOOTH TRANSITIONS & STRICT LTR CODE RULES
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    .code-font, pre, code, kbd {
+      font-family: 'JetBrains Mono', monospace !important;
+      direction: ltr !important;
+      text-align: left !important;
+      unicode-bidi: isolate;
+    }
+
+    .ltr-strict {
+      direction: ltr !important;
+      text-align: left !important;
+      unicode-bidi: isolate;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.32);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-primary);
+    }
+
+    /* Theme Helpers */
+    .t-bg-primary { background-color: var(--bg-primary); }
+    .t-bg-secondary { background-color: var(--bg-secondary); }
+    .t-bg-card { background-color: var(--bg-card); backdrop-filter: blur(10px); }
+    .t-bg-elevated { background-color: var(--bg-card-elevated); }
+    .t-bg-subtle { background-color: var(--bg-subtle); }
+    .t-text-primary { color: var(--text-primary); }
+    .t-text-secondary { color: var(--text-secondary); }
+    .t-text-muted { color: var(--text-muted); }
+    .t-border { border-color: var(--border-color); }
+    .t-accent-bg { background-color: var(--accent-primary); color: var(--btn-text); }
+    .t-accent-text { color: var(--accent-primary); }
+    .t-badge { background-color: var(--badge-bg); color: var(--badge-text); }
+    .t-hero { background: var(--hero-gradient); }
+
+    .elevated-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.22s ease;
+    }
+
+    .elevated-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 14px 30px -10px var(--accent-glow);
+    }
+
+    /* C++ Syntax Highlighting */
+    .cpp-box {
+      background-color: #090d16;
+      color: #e6edf3;
+      border: 1px solid #1e293b;
+    }
+    .tok-preproc { color: #ff7b72; font-weight: 600; }
+    .tok-header { color: #a5d6ff; }
+    .tok-keyword { color: #ff7b72; font-weight: 600; }
+    .tok-type { color: #79c0ff; font-weight: 600; }
+    .tok-func { color: #d2a8ff; }
+    .tok-string { color: #a5d6ff; }
+    .tok-number { color: #79c0ff; }
+    .tok-comment { color: #8b949e; font-style: italic; }
+    .tok-io { color: #ffa657; font-weight: 600; }
+
+    /* Hotspot Pulse */
+    @keyframes hotspotPulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
+      70% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .hotspot-pin {
+      animation: hotspotPulse 2.1s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==========================================================================
+       TOP NAVIGATION BAR (Themes, Language, Shortcuts, Progress, Quick Nav)
+       ========================================================================== -->
+  <header class="sticky top-0 z-40 t-bg-secondary/95 backdrop-blur-md border-b t-border shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('roadmap')">
+        <div class="w-10 h-10 rounded-xl t-accent-bg flex items-center justify-center font-extrabold text-base shadow-md ltr-strict">
+          C++
+        </div>
+        <div>
+          <h1 id="brand-title" class="font-extrabold text-sm sm:text-base leading-tight"></h1>
+          <p id="brand-subtitle" class="text-[11px] t-text-secondary hidden sm:block"></p>
+        </div>
+      </div>
+
+      <!-- Progress Bar (Desktop) -->
+      <div class="hidden xl:flex items-center gap-3 flex-1 max-w-xs mx-3">
+        <div class="w-full">
+          <div class="flex justify-between text-xs font-bold mb-1">
+            <span id="nav-progress-label" class="t-text-secondary"></span>
+            <span id="nav-progress-percent" class="t-accent-text">0%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full t-bg-subtle overflow-hidden border t-border">
+            <div id="nav-progress-bar" class="h-full t-accent-bg transition-all duration-500 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls: Shortcuts, 4-Theme Switcher, Bilingual Toggle -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <!-- Shortcuts Modal Trigger -->
+        <button onclick="toggleShortcutsModal(true)" class="px-2.5 sm:px-3 py-2 rounded-xl border t-border t-bg-elevated hover:opacity-90 text-xs font-bold flex items-center gap-1.5 transition">
+          <i class="fa-regular fa-keyboard t-accent-text"></i>
+          <span id="btn-shortcuts-text" class="hidden md:inline"></span>
+        </button>
+
+        <!-- 4 Theme Swatches Switcher -->
+        <div class="flex items-center t-bg-subtle p-1 rounded-xl border t-border gap-0.5" role="group" aria-label="Theme Switcher">
+          <button onclick="setTheme('dark')" data-theme-btn="dark" class="theme-btn px-2 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5" title="Dark">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-400 ring-1 ring-white/40"></span>
+            <span class="hidden sm:inline" data-i18n="themeDark"></span>
+          </button>
+          <button onclick="setTheme('light')" data-theme-btn="light" class="theme-btn px-2 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5" title="Light">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-600 ring-1 ring-black/20"></span>
+            <span class="hidden sm:inline" data-i18n="themeLight"></span>
+          </button>
+          <button onclick="setTheme('colorful')" data-theme-btn="colorful" class="theme-btn px-2 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5" title="Colorful">
+            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-rose-500 via-amber-400 to-cyan-400"></span>
+            <span class="hidden sm:inline" data-i18n="themeColorful"></span>
+          </button>
+          <button onclick="setTheme('minimal')" data-theme-btn="minimal" class="theme-btn px-2 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5" title="Minimal">
+            <span class="w-2.5 h-2.5 rounded-full bg-zinc-800 ring-1 ring-zinc-400"></span>
+            <span class="hidden sm:inline" data-i18n="themeMinimal"></span>
+          </button>
+        </div>
+
+        <!-- Language Switcher (AR / EN) -->
+        <button onclick="toggleLanguage()" class="px-3 py-2 rounded-xl t-accent-bg font-extrabold text-xs shadow-sm hover:opacity-95 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-language text-sm"></i>
+          <span id="lang-toggle-label">English</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- ========================================================================
+         VIEW 1: TIERED ROADMAP (EASIEST -> HARDEST) + FINAL EXAM + PROJECT LAB
+         ======================================================================== -->
+    <section id="view-roadmap" class="space-y-10">
+
+      <!-- Hero Banner -->
+      <div class="t-hero rounded-3xl p-6 sm:p-10 border t-border shadow-xl relative overflow-hidden">
+        <div class="max-w-3xl space-y-4 relative z-10">
+          <span id="hero-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold t-badge"></span>
+          <h2 id="hero-title" class="text-2xl sm:text-4xl font-black leading-tight"></h2>
+          <p id="hero-desc" class="t-text-secondary text-sm sm:text-base leading-relaxed"></p>
+
+          <!-- Progress Summary Strip inside Hero -->
+          <div class="pt-1 space-y-2 max-w-xl">
+            <div class="flex items-center justify-between text-xs font-extrabold">
+              <span id="hero-progress-text"></span>
+              <span id="hero-progress-pct" class="t-accent-text">0%</span>
+            </div>
+            <div class="w-full h-3 rounded-full t-bg-subtle overflow-hidden border t-border">
+              <div id="hero-progress-bar" class="h-full t-accent-bg transition-all duration-500 rounded-full" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button onclick="openModule(0)" id="hero-start-btn" class="px-5 py-3 rounded-xl t-accent-bg font-extrabold text-xs sm:text-sm shadow-md hover:opacity-95 transition flex items-center gap-2">
+              <i class="fa-solid fa-play"></i>
+              <span></span>
+            </button>
+            <button onclick="openFinalExam()" id="hero-exam-btn" class="px-5 py-3 rounded-xl elevated-card font-extrabold text-xs sm:text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-graduation-cap text-amber-400"></i>
+              <span></span>
+            </button>
+            <button onclick="openProjectGenerator()" id="hero-project-btn" class="px-5 py-3 rounded-xl elevated-card font-extrabold text-xs sm:text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-wand-magic-sparkles text-emerald-400"></i>
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tiers Header & Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h3 id="roadmap-heading" class="text-xl sm:text-2xl font-black flex items-center gap-2.5">
+            <i class="fa-solid fa-stairs t-accent-text"></i>
+            <span></span>
+          </h3>
+          <p id="roadmap-subheading" class="text-xs sm:text-sm t-text-secondary mt-1"></p>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="togglePracticeUnlock()" id="practice-unlock-btn" class="text-xs px-3.5 py-2 rounded-xl border t-border t-bg-elevated font-bold hover:opacity-90 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-unlock-keyhole t-accent-text"></i>
+            <span></span>
+          </button>
+          <button onclick="resetAllProgress()" id="reset-progress-btn" class="text-xs px-3.5 py-2 rounded-xl border t-border t-text-secondary hover:text-red-500 hover:border-red-500 transition flex items-center gap-1.5 font-bold">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TIERED MODULES CONTAINER (Beginner -> Intermediate -> Advanced) -->
+      <div id="tiered-roadmap-container" class="space-y-8">
+        <!-- Rendered dynamically by JS into 3 distinct difficulty tiers with comprehensive deep-dive guides -->
+      </div>
+
+      <!-- ====================================================================
+           CAPSTONE SECTION: COMPREHENSIVE FINAL EXAM & DYNAMIC PROJECT LAB
+           ==================================================================== -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+        <!-- Capstone Card 1: Comprehensive Final Exam -->
+        <div id="capstone-exam-card" class="elevated-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5 relative overflow-hidden">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span id="exam-card-badge" class="px-3 py-1 rounded-full text-xs font-extrabold t-badge"></span>
+              <span id="exam-status-badge" class="px-3 py-1 rounded-full text-xs font-extrabold"></span>
+            </div>
+            <h4 id="exam-card-title" class="text-xl sm:text-2xl font-black flex items-center gap-2.5">
+              <i class="fa-solid fa-award text-amber-400"></i>
+              <span></span>
+            </h4>
+            <p id="exam-card-desc" class="text-xs sm:text-sm t-text-secondary leading-relaxed"></p>
+            <div id="exam-card-meta" class="text-xs font-bold t-accent-text"></div>
+          </div>
+          <button onclick="openFinalExam()" id="exam-card-cta" class="w-full py-3.5 px-5 rounded-xl font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-md">
+            <i class="fa-solid fa-file-signature"></i>
+            <span></span>
+          </button>
+        </div>
+
+        <!-- Capstone Card 2: Dynamic Project Idea Generator -->
+        <div id="capstone-project-card" class="elevated-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5 relative overflow-hidden">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span id="project-card-badge" class="px-3 py-1 rounded-full text-xs font-extrabold t-badge"></span>
+              <span id="project-status-badge" class="px-3 py-1 rounded-full text-xs font-extrabold"></span>
+            </div>
+            <h4 id="project-card-title" class="text-xl sm:text-2xl font-black flex items-center gap-2.5">
+              <i class="fa-solid fa-cubes-stacked text-emerald-400"></i>
+              <span></span>
+            </h4>
+            <p id="project-card-desc" class="text-xs sm:text-sm t-text-secondary leading-relaxed"></p>
+            <div id="project-card-meta" class="text-xs font-bold text-emerald-400"></div>
+          </div>
+          <button onclick="openProjectGenerator()" id="project-card-cta" class="w-full py-3.5 px-5 rounded-xl font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-md">
+            <i class="fa-solid fa-shuffle"></i>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           INTERACTIVE CODE::BLOCKS SIMULATOR & NEW PROJECT WIZARD
+           ==================================================================== -->
+      <div id="ide-simulator-section" class="pt-2">
+        <div class="t-bg-card rounded-3xl border t-border p-5 sm:p-8 shadow-lg space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b t-border pb-5">
+            <div>
+              <span class="t-badge px-3 py-1 rounded-full text-xs font-extrabold inline-block mb-2">
+                <i class="fa-solid fa-desktop"></i> <span id="ide-badge"></span>
+              </span>
+              <h3 id="ide-title" class="text-xl sm:text-2xl font-black"></h3>
+              <p id="ide-subtitle" class="text-xs sm:text-sm t-text-secondary mt-1"></p>
+            </div>
+
+            <div class="flex rounded-xl t-bg-subtle p-1 border t-border self-start">
+              <button onclick="switchIdeTab('workspace')" id="tab-ide-workspace" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition"></button>
+              <button onclick="switchIdeTab('newproject')" id="tab-ide-newproject" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition"></button>
+            </div>
+          </div>
+
+          <!-- Workspace Mockup Tab -->
+          <div id="ide-tab-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-8 rounded-2xl overflow-hidden border-2 border-slate-700 shadow-2xl bg-[#1e1e1e] text-slate-200 ltr-strict select-none">
+              <!-- Title Bar -->
+              <div class="bg-[#2d2d30] px-3 py-2 flex items-center justify-between border-b border-slate-700 text-xs">
+                <div class="flex items-center gap-2">
+                  <div class="flex gap-1.5">
+                    <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                  </div>
+                  <span class="font-semibold text-slate-300 ml-2">main.cpp - [CppAcademyProject] - Code::Blocks</span>
+                </div>
+                <span class="text-[10px] bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded font-semibold">MinGW GCC</span>
+              </div>
+
+              <!-- Toolbar (Pin 3: Build, Run, Build & Run) -->
+              <div id="ide-zone-3" onclick="selectIdeAnnotation(3)" class="cursor-pointer bg-[#252526] px-3 py-2 border-b border-slate-700 flex flex-wrap items-center justify-between gap-2 transition hover:bg-slate-800">
+                <div class="flex items-center gap-3 text-xs text-slate-400">
+                  <span>File</span><span>Edit</span><span>View</span><span>Project</span><span class="text-white font-bold">Build</span>
+                </div>
+                <div class="flex items-center gap-2 bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-700">
+                  <span class="flex items-center gap-1 text-xs text-amber-400 font-semibold"><i class="fa-solid fa-gear"></i> Build</span>
+                  <span class="text-slate-600">|</span>
+                  <span class="flex items-center gap-1 text-xs text-emerald-400 font-semibold"><i class="fa-solid fa-play"></i> Run</span>
+                  <span class="text-slate-600">|</span>
+                  <span class="flex items-center gap-1 text-xs bg-emerald-600 text-white px-2 py-0.5 rounded font-bold"><i class="fa-solid fa-gears"></i> Build & Run (F9)</span>
+                  <button type="button" class="hotspot-pin w-6 h-6 rounded-full bg-red-600 text-white font-bold text-xs flex items-center justify-center ml-1">3</button>
+                </div>
+              </div>
+
+              <!-- Main Editor Split -->
+              <div class="grid grid-cols-12 min-h-[230px]">
+                <!-- Pin 1: Project Management Tree -->
+                <div id="ide-zone-1" onclick="selectIdeAnnotation(1)" class="col-span-4 sm:col-span-3 bg-[#252526] border-r border-slate-700 p-2.5 cursor-pointer hover:bg-slate-800 transition">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-[11px] font-bold uppercase text-slate-400">Management</span>
+                    <button type="button" class="hotspot-pin w-6 h-6 rounded-full bg-red-600 text-white font-bold text-xs flex items-center justify-center">1</button>
+                  </div>
+                  <div class="text-xs space-y-1.5 code-font">
+                    <div class="text-slate-300"><i class="fa-solid fa-folder-open text-amber-400 mr-1"></i>Workspace</div>
+                    <div class="pl-3 text-slate-200 font-semibold"><i class="fa-solid fa-cube text-sky-400 mr-1"></i>CppApp</div>
+                    <div class="pl-6 text-slate-300"><i class="fa-solid fa-folder text-amber-400 mr-1"></i>Sources</div>
+                    <div class="pl-9 bg-sky-500/25 text-sky-300 px-1.5 py-0.5 rounded font-bold">
+                      <i class="fa-solid fa-file-code mr-1"></i>main.cpp
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pin 2: Code Editor -->
+                <div id="ide-zone-2" onclick="selectIdeAnnotation(2)" class="col-span-8 sm:col-span-9 bg-[#1e1e1e] p-3 cursor-pointer hover:bg-[#242429] transition">
+                  <div class="flex items-center justify-between border-b border-slate-800 pb-1.5 mb-2">
+                    <span class="text-xs bg-[#2d2d30] px-2.5 py-0.5 rounded-t text-sky-400 font-semibold">main.cpp ×</span>
+                    <button type="button" class="hotspot-pin w-6 h-6 rounded-full bg-red-600 text-white font-bold text-xs flex items-center justify-center">2</button>
+                  </div>
+                  <pre class="text-xs sm:text-sm leading-relaxed overflow-x-auto"><code><span class="text-slate-500">1</span>  <span class="tok-preproc">#include</span> <span class="tok-header">&lt;iostream&gt;</span>
+<span class="text-slate-500">2</span>  <span class="tok-keyword">using namespace</span> std;
+<span class="text-slate-500">3</span>
+<span class="text-slate-500">4</span>  <span class="tok-type">int</span> <span class="tok-func">main</span>() {
+<span class="text-slate-500">5</span>      <span class="tok-io">cout</span> &lt;&lt; <span class="tok-string">"Hello C++!"</span> &lt;&lt; <span class="tok-io">endl</span>;
+<span class="text-slate-500">6</span>      <span class="tok-keyword">return</span> <span class="tok-number">0</span>;
+<span class="text-slate-500">7</span>  }</code></pre>
+                </div>
+              </div>
+
+              <!-- Bottom Split: Pin 4 (Logs/Errors) & Pin 5 (Console Output) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 border-t border-slate-700">
+                <div id="ide-zone-4" onclick="selectIdeAnnotation(4)" class="bg-[#181818] p-2.5 border-b sm:border-b-0 sm:border-r border-slate-700 cursor-pointer hover:bg-slate-900 transition">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-bold text-amber-400"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Build Messages / Logs</span>
+                    <button type="button" class="hotspot-pin w-6 h-6 rounded-full bg-red-600 text-white font-bold text-xs flex items-center justify-center">4</button>
+                  </div>
+                  <div class="text-[11px] code-font space-y-1">
+                    <div class="text-emerald-400">=== Build finished: 0 error(s), 0 warning(s) ===</div>
+                    <div class="text-slate-400">Target: bin\Debug\CppApp.exe</div>
+                  </div>
+                </div>
+
+                <div id="ide-zone-5" onclick="selectIdeAnnotation(5)" class="bg-black p-2.5 cursor-pointer hover:bg-zinc-950 transition">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-bold text-emerald-400"><i class="fa-solid fa-terminal mr-1"></i>Console Output</span>
+                    <button type="button" class="hotspot-pin w-6 h-6 rounded-full bg-red-600 text-white font-bold text-xs flex items-center justify-center">5</button>
+                  </div>
+                  <div class="text-[11px] code-font text-white space-y-1">
+                    <div>Hello C++!</div>
+                    <div class="text-slate-500 pt-1">Process returned 0 (0x0)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Annotation Details Box -->
+            <div class="lg:col-span-4 t-bg-subtle rounded-2xl p-5 border t-border space-y-4">
+              <div class="flex items-center gap-2 flex-wrap">
+                <button onclick="selectIdeAnnotation(1)" class="ide-pill-btn w-8 h-8 rounded-full font-bold text-xs border t-border transition" data-pin="1">1</button>
+                <button onclick="selectIdeAnnotation(2)" class="ide-pill-btn w-8 h-8 rounded-full font-bold text-xs border t-border transition" data-pin="2">2</button>
+                <button onclick="selectIdeAnnotation(3)" class="ide-pill-btn w-8 h-8 rounded-full font-bold text-xs border t-border transition" data-pin="3">3</button>
+                <button onclick="selectIdeAnnotation(4)" class="ide-pill-btn w-8 h-8 rounded-full font-bold text-xs border t-border transition" data-pin="4">4</button>
+                <button onclick="selectIdeAnnotation(5)" class="ide-pill-btn w-8 h-8 rounded-full font-bold text-xs border t-border transition" data-pin="5">5</button>
+              </div>
+              <div id="ide-annotation-detail" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- New Project Steps Tab -->
+          <div id="ide-tab-newproject" class="hidden space-y-4">
+            <div id="new-project-steps-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         VIEW 2: INDIVIDUAL MODULE LESSON, 3-POINT KEYWORD CARDS & QUIZ
+         ======================================================================== -->
+    <section id="view-lesson" class="hidden space-y-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 t-bg-card p-4 rounded-2xl border t-border">
+        <button onclick="switchView('roadmap')" class="px-4 py-2 rounded-xl t-bg-subtle hover:opacity-85 font-extrabold text-xs sm:text-sm flex items-center gap-2 transition">
+          <i id="back-arrow-icon" class="fa-solid fa-arrow-right"></i>
+          <span id="btn-back-roadmap"></span>
+        </button>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="lesson-tier-badge" class="px-3 py-1 rounded-full text-xs font-extrabold"></span>
+          <span id="lesson-step-badge" class="t-badge px-3 py-1 rounded-full text-xs font-extrabold"></span>
+          <span id="lesson-status-pill" class="px-3 py-1 rounded-full text-xs font-extrabold"></span>
+        </div>
+      </div>
+
+      <div class="t-bg-card rounded-3xl p-6 sm:p-8 border t-border shadow-sm space-y-5">
+        <div class="flex items-start gap-4">
+          <div id="lesson-icon-box" class="w-14 h-14 rounded-2xl t-accent-bg flex items-center justify-center text-2xl shrink-0 shadow-md"></div>
+          <div class="space-y-1.5">
+            <h2 id="lesson-title" class="text-2xl sm:text-3xl font-black"></h2>
+            <p id="lesson-summary" class="t-text-secondary text-sm sm:text-base leading-relaxed"></p>
+          </div>
+        </div>
+
+        <div class="t-bg-subtle rounded-2xl p-5 border-s-4 border-sky-500 space-y-2">
+          <h4 id="lesson-concept-heading" class="font-extrabold text-sm sm:text-base flex items-center gap-2 t-accent-text">
+            <i class="fa-solid fa-lightbulb"></i>
+            <span></span>
+          </h4>
+          <p id="lesson-concept-body" class="text-sm sm:text-base leading-relaxed"></p>
+        </div>
+
+        <!-- Comprehensive Level Deep-Dive & Mastery Guide (Shown for Current Module's Level) -->
+        <div id="lesson-level-deepdive" class="pt-2"></div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span id="lesson-fullcode-label" class="text-xs sm:text-sm font-extrabold t-text-secondary flex items-center gap-2">
+              <i class="fa-solid fa-file-code t-accent-text"></i>
+              <span></span>
+            </span>
+            <button onclick="copyLessonMainCode()" class="px-3 py-1.5 rounded-lg t-bg-subtle border t-border text-xs font-bold hover:opacity-80 transition flex items-center gap-1.5">
+              <i class="fa-regular fa-copy"></i>
+              <span data-i18n="copyCode"></span>
+            </button>
+          </div>
+          <div class="cpp-box rounded-2xl p-4 sm:p-5 overflow-x-auto">
+            <pre id="lesson-main-code" class="text-xs sm:text-sm leading-relaxed"></pre>
+          </div>
+          <div class="bg-black text-emerald-400 rounded-xl p-3.5 text-xs sm:text-sm code-font border border-slate-800">
+            <div class="text-slate-500 text-[11px] mb-1">// Console Output (F9):</div>
+            <div id="lesson-main-output" class="whitespace-pre-line"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Point Keyword & Symbol Cards -->
+      <div class="space-y-4">
+        <div>
+          <h3 id="keywords-section-title" class="text-xl sm:text-2xl font-black flex items-center gap-2">
+            <i class="fa-solid fa-cubes t-accent-text"></i>
+            <span></span>
+          </h3>
+          <p id="keywords-section-sub" class="text-xs sm:text-sm t-text-secondary mt-1"></p>
+        </div>
+        <div id="keyword-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+
+      <!-- Module End Quiz -->
+      <div class="t-bg-card rounded-3xl p-6 sm:p-8 border t-border shadow-lg space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b t-border pb-4">
+          <div>
+            <span class="t-badge px-3 py-1 rounded-full text-xs font-extrabold inline-block mb-1">
+              <i class="fa-solid fa-clipboard-check"></i> <span id="quiz-badge"></span>
+            </span>
+            <h3 id="quiz-heading" class="text-xl sm:text-2xl font-black"></h3>
+            <p id="quiz-subheading" class="text-xs sm:text-sm t-text-secondary"></p>
+          </div>
+          <div id="quiz-score-pill" class="px-4 py-2 rounded-xl t-bg-subtle border t-border font-extrabold text-sm">0 / 4</div>
+        </div>
+
+        <div id="quiz-questions-container" class="space-y-5"></div>
+        <div id="quiz-result-banner" class="hidden rounded-2xl p-5 border-2 space-y-3"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t t-border">
+          <button id="btn-prev-lesson" onclick="navigateLesson(-1)" class="px-5 py-2.5 rounded-xl t-bg-subtle border t-border font-extrabold text-xs sm:text-sm hover:opacity-85 transition flex items-center gap-2">
+            <i class="fa-solid fa-chevron-right"></i>
+            <span id="txt-prev-lesson"></span>
+          </button>
+
+          <button id="btn-next-lesson" onclick="navigateLesson(1)" class="px-5 py-2.5 rounded-xl t-accent-bg font-extrabold text-xs sm:text-sm shadow-md hover:opacity-95 transition flex items-center gap-2">
+            <span id="txt-next-lesson"></span>
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         VIEW 3: COMPREHENSIVE FINAL EXAM (10 QUESTIONS ACROSS ALL 3 TIERS)
+         ======================================================================== -->
+    <section id="view-final-exam" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 t-bg-card p-4 rounded-2xl border t-border">
+        <button onclick="switchView('roadmap')" class="px-4 py-2 rounded-xl t-bg-subtle hover:opacity-85 font-extrabold text-xs sm:text-sm flex items-center gap-2 transition">
+          <i class="fa-solid fa-arrow-right"></i>
+          <span id="exam-back-btn"></span>
+        </button>
+        <div id="exam-live-score" class="px-4 py-1.5 rounded-xl t-badge font-extrabold text-xs sm:text-sm"></div>
+      </div>
+
+      <div class="t-bg-card rounded-3xl p-6 sm:p-8 border t-border shadow-lg space-y-6">
+        <div class="border-b t-border pb-5 space-y-2">
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-400 inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span id="final-exam-badge"></span>
+          </span>
+          <h2 id="final-exam-title" class="text-2xl sm:text-3xl font-black"></h2>
+          <p id="final-exam-desc" class="text-xs sm:text-sm t-text-secondary leading-relaxed"></p>
+        </div>
+
+        <!-- Lock Notice if modules not yet complete & practice unlock is off -->
+        <div id="final-exam-lock-banner" class="hidden rounded-2xl p-6 border-2 border-amber-500/50 bg-amber-500/10 space-y-3">
+          <h4 id="exam-lock-title" class="font-extrabold text-base sm:text-lg text-amber-400 flex items-center gap-2">
+            <i class="fa-solid fa-lock"></i>
+            <span></span>
+          </h4>
+          <p id="exam-lock-desc" class="text-xs sm:text-sm leading-relaxed"></p>
+          <button onclick="enablePracticeAndRefreshExam()" id="exam-unlock-now-btn" class="px-4 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs sm:text-sm hover:opacity-90 transition">
+            <i class="fa-solid fa-unlock"></i> <span></span>
+          </button>
+        </div>
+
+        <div id="final-exam-questions" class="space-y-5"></div>
+        <div id="final-exam-summary" class="hidden rounded-2xl p-6 border-2 space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         VIEW 4: DYNAMIC PROJECT IDEA GENERATOR (UNLOCKED AFTER LEVELS)
+         ======================================================================== -->
+    <section id="view-project-lab" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 t-bg-card p-4 rounded-2xl border t-border">
+        <button onclick="switchView('roadmap')" class="px-4 py-2 rounded-xl t-bg-subtle hover:opacity-85 font-extrabold text-xs sm:text-sm flex items-center gap-2 transition">
+          <i class="fa-solid fa-arrow-right"></i>
+          <span id="proj-back-btn"></span>
+        </button>
+        <button onclick="generateDynamicProjectIdea()" id="proj-generate-btn" class="px-5 py-2.5 rounded-xl t-accent-bg font-extrabold text-xs sm:text-sm shadow-md hover:opacity-95 transition flex items-center gap-2">
+          <i class="fa-solid fa-shuffle"></i>
+          <span></span>
+        </button>
+      </div>
+
+      <div class="t-bg-card rounded-3xl p-6 sm:p-8 border t-border shadow-lg space-y-6">
+        <div class="border-b t-border pb-5 space-y-2">
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-400 inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span id="proj-lab-badge"></span>
+          </span>
+          <h2 id="proj-lab-title" class="text-2xl sm:text-3xl font-black"></h2>
+          <p id="proj-lab-desc" class="text-xs sm:text-sm t-text-secondary leading-relaxed"></p>
+        </div>
+
+        <!-- Lock Notice if modules not yet complete -->
+        <div id="proj-lock-banner" class="hidden rounded-2xl p-6 border-2 border-emerald-500/40 bg-emerald-500/10 space-y-3">
+          <h4 id="proj-lock-title" class="font-extrabold text-base sm:text-lg text-emerald-400 flex items-center gap-2">
+            <i class="fa-solid fa-lock"></i>
+            <span></span>
+          </h4>
+          <p id="proj-lock-desc" class="text-xs sm:text-sm leading-relaxed"></p>
+          <button onclick="enablePracticeAndRefreshProject()" id="proj-unlock-now-btn" class="px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs sm:text-sm hover:opacity-90 transition">
+            <i class="fa-solid fa-unlock"></i> <span></span>
+          </button>
+        </div>
+
+        <!-- Generated Project Brief Container -->
+        <div id="generated-project-card" class="space-y-6"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       CODE::BLOCKS KEYBOARD SHORTCUTS MODAL
+       ========================================================================== -->
+  <div id="shortcuts-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="t-bg-card border t-border rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b t-border pb-4">
+        <h3 id="modal-shortcuts-title" class="text-lg sm:text-xl font-black flex items-center gap-2">
+          <i class="fa-regular fa-keyboard t-accent-text"></i>
+          <span></span>
+        </h3>
+        <button onclick="toggleShortcutsModal(false)" class="w-9 h-9 rounded-xl t-bg-subtle hover:bg-red-500 hover:text-white transition flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="shortcuts-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-emerald-600 text-white font-bold text-xs sm:text-sm shadow-xl flex items-center gap-2">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- ==========================================================================
+       APPLICATION DATA & LOGIC
+       ========================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       1. PERSISTENT STATE (localStorage)
+       ------------------------------------------------------------------------ */
+    const LS_KEYS = {
+      lang: 'cpp_acad_v2_lang',
+      theme: 'cpp_acad_v2_theme',
+      completed: 'cpp_acad_v2_completed',
+      practiceUnlock: 'cpp_acad_v2_practice_unlock',
+      examBest: 'cpp_acad_v2_exam_best',
+      lastProject: 'cpp_acad_v2_last_project'
+    };
+
+    let state = {
+      lang: localStorage.getItem(LS_KEYS.lang) || 'ar',
+      theme: localStorage.getItem(LS_KEYS.theme) || 'dark',
+      completedModules: JSON.parse(localStorage.getItem(LS_KEYS.completed) || '[]'),
+      practiceUnlock: localStorage.getItem(LS_KEYS.practiceUnlock) === 'true',
+      examBestScore: JSON.parse(localStorage.getItem(LS_KEYS.examBest) || 'null'),
+      currentModuleIndex: 0,
+      currentIdeTab: 'workspace',
+      selectedIdePin: 3,
+      moduleQuizAnswers: {},
+      finalExamAnswers: {},
+      currentProjectIdea: JSON.parse(localStorage.getItem(LS_KEYS.lastProject) || 'null'),
+      projectCounter: 1
+    };
+
+    function allModulesCompleted() {
+      return state.completedModules.length === MODULES.length;
+    }
+
+    function canAccessCapstone() {
+      return allModulesCompleted() || state.practiceUnlock;
+    }
+
+    /* ------------------------------------------------------------------------
+       2. BILINGUAL UI DICTIONARY (ARABIC / ENGLISH)
+       ------------------------------------------------------------------------ */
+    const I18N = {
+      ar: {
+        brandTitle: 'أكاديمية C++ و Code::Blocks',
+        brandSubtitle: 'من الأسهل للأصعب + امتحان شامل + مشاريع متغيرة',
+        navProgressLabel: 'إنجاز المستويات',
+        btnShortcuts: 'اختصارات IDE',
+        langToggle: 'English',
+        themeDark: 'داكن',
+        themeLight: 'فاتح',
+        themeColorful: 'ملون',
+        themeMinimal: 'بسيط',
+        heroBadge: 'منهج متدرج من الأسهل إلى الأصعب',
+        heroTitle: 'تعلّم <span class="ltr-strict inline-block t-accent-text">C++</span> خطوة بخطوة مع <span class="ltr-strict inline-block">Code::Blocks</span>',
+        heroDesc: 'قسّمنا رحلتك إلى 3 مستويات واضحة من الأسهل للأصعب (8 أقسام)، ثم يفتح لك الامتحان الشامل ومختبر أفكار المشاريع المتغيرة باستمرار لتطبيق ما تعلمته عملياً.',
+        heroProgressText: (done, total) => `أنجزت ${done} من أصل ${total} أقسام`,
+        heroStartBtn: 'ابدأ من المستوى الأسهل',
+        heroExamBtn: 'الامتحان الشامل',
+        heroProjectBtn: 'مولّد أفكار المشاريع',
+        roadmapHeading: 'المستويات التدريبية (من الأسهل إلى الأصعب)',
+        roadmapSubheading: 'ابدأ بالمستوى الأول ثم انتقل للمتوسط فالمتقدم لإكمال المسار وفتح التحديات النهائية.',
+        practiceUnlockBtn: (unlocked) => unlocked ? 'وضع الممارسة: مفعّل' : 'فتح الامتحان والمشاريع للمعاينة',
+        resetProgressBtn: 'إعادة ضبط الكل',
+        resetToast: 'تمت إعادة ضبط التقدم بنجاح.',
+        completedBadge: 'مكتمل ✓',
+        startLessonBtn: 'ابدأ القسم',
+        reviewLessonBtn: 'مراجعة القسم',
+        examCardBadge: 'التقييم النهائي (10 أسئلة)',
+        examCardTitle: 'الامتحان الشامل لـ C++',
+        examCardDesc: 'يختبر قدراتك عبر جميع المستويات الثلاثة (الأسهل، المتوسط، الأصعب) بأنماط متنوعة: اختيار من متعدد، اكتشاف الخطأ، وتوقع الناتج.',
+        examUnlockedMeta: 'جاهز للبدء الآن!',
+        examLockedMeta: (rem) => `يتطلب إتمام جميع الأقسام (متبقي ${rem} أقسام) أو تفعيل المعاينة`,
+        examCtaOpen: 'دخول الامتحان الشامل',
+        projectCardBadge: 'أفكار متغيرة باستمرار',
+        projectCardTitle: 'مختبر أفكار المشاريع المتغيرة',
+        projectCardDesc: 'يولّد لك في كل ضغطة فكرة مشروع Console مختلفة من حيث الفكرة، الآليات، البيانات، وحالات الاختبار مع كود بداية جاهز في Code::Blocks.',
+        projectUnlockedMeta: 'توليد أفكار متجددة بلا تكرار',
+        projectLockedMeta: 'يُفتح بعد إتمام المستويات (أو عبر زر المعاينة)',
+        projectCtaOpen: 'توليد فكرة مشروع جديدة',
+        unlockedPill: 'مفتوح ✓',
+        lockedPill: 'مغلق 🔒',
+        ideBadge: 'محاكاة Code::Blocks التفاعلية',
+        ideTitle: 'خريطة واجهة <span class="ltr-strict inline-block">Code::Blocks</span> وخطوات المشروع',
+        ideSubtitle: 'انقر على الأرقام الحمراء داخل الواجهة للتعرف على كل جزء، أو انتقل لتبويب إنشاء مشروع Console خطوة بخطوة.',
+        tabWorkspace: '1. مكونات الواجهة',
+        tabNewProject: '2. إنشاء مشروع جديد',
+        btnBackRoadmap: 'العودة للمستويات',
+        stepOf: (c, t) => `قسم ${c} من ${t}`,
+        statusDone: 'تم اجتياز القسم ✓',
+        statusActive: 'غير مكتمل',
+        conceptHeading: 'الفكرة ببساطة:',
+        fullCodeLabel: 'مثال عملي متكامل للتجربة في Code::Blocks:',
+        copyCode: 'نسخ الكود',
+        copiedToast: 'تم نسخ الكود!',
+        keywordsTitle: 'بطاقات الكلمات المفتاحية والرموز',
+        keywordsSub: 'كل بطاقة تجيب عن 3 أسئلة أساسية: ما هو؟ ما لازمته؟ وكيف نستخدمه؟',
+        cardWhat: '1. ما هو؟',
+        cardWhy: '2. ما لازمته؟',
+        cardHow: '3. كيف نستخدمه؟',
+        quizBadge: 'اختبار القسم',
+        quizHeading: 'اختبار نهاية القسم (4 أسئلة)',
+        quizSubheading: 'أجب على الأسئلة لتحصل على شرح فوري وتحديث حالة إتمام القسم.',
+        qTypes: { mcq: 'اختيار من متعدد', bug: 'اكتشف الخطأ', output: 'توقع ناتج الكود' },
+        correctLabel: 'إجابة صحيحة!',
+        wrongLabel: 'إجابة خاطئة!',
+        passBannerTitle: 'رائع! أتقنت هذا القسم ويمكنك الانتقال للتالي 🎉',
+        passBannerDesc: 'تم حفظ إتمام هذا القسم في متصفحك بنجاح.',
+        failBannerTitle: 'يُنصح بمراجعة هذا القسم قبل المتابعة 📚',
+        failBannerDesc: (topic) => `ننصح بمراجعة (${topic}) ثم إعادة المحاولة.`,
+        retryBtn: 'إعادة الاختبار',
+        prevLesson: 'القسم السابق',
+        nextLesson: 'القسم التالي',
+        finishToCapstone: 'الانتقال للامتحان والمشاريع',
+        finalExamBadge: 'امتحان شامل — 3 مستويات',
+        finalExamTitle: 'الامتحان الشامل في لغة C++',
+        finalExamDesc: '10 أسئلة شاملة تغطي الأساسيات، الإدخال والإخراج، الشروط، الحلقات، الدوال، والمصفوفات.',
+        examLockTitle: 'الامتحان الشامل مقفل حالياً',
+        examLockDesc: 'أكمل جميع الأقسام الثمانية أولاً ليُفتح الامتحان الشامل تلقائياً، أو اضغط على زر المعاينة لبدء التدريب فوراً.',
+        examUnlockNowBtn: 'تفعيل وضع المعاينة وبدء الامتحان',
+        projLabBadge: 'مولّد مشاريع ديناميكي',
+        projLabTitle: 'مختبر أفكار المشاريع المتغيرة باستمرار',
+        projLabDesc: 'كل ضغطة على زر التوليد تركّب لك سيناريو مشروع مختلف مع المتطلبات، المزايا، حالات الاختبار، وكود هيكل البداية.',
+        projLockTitle: 'مختبر المشاريع المتغيرة مقفل حالياً',
+        projLockDesc: 'أنهِ المستويات الثمانية أولاً لتفتح مختبر المشاريع، أو فعّل وضع المعاينة لتوليد الأفكار الآن.',
+        projUnlockNowBtn: 'تفعيل المعاينة وتوليد فكرة',
+        generateNewIdeaBtn: 'توليد فكرة مشروع أخرى',
+        shortcutsTitle: 'اختصارات لوحة المفاتيح في Code::Blocks'
+      },
+      en: {
+        brandTitle: 'C++ & Code::Blocks Academy',
+        brandSubtitle: 'Easiest to Hardest + Final Exam + Dynamic Projects',
+        navProgressLabel: 'Levels Progress',
+        btnShortcuts: 'IDE Shortcuts',
+        langToggle: 'العربية',
+        themeDark: 'Dark',
+        themeLight: 'Light',
+        themeColorful: 'Colorful',
+        themeMinimal: 'Minimal',
+        heroBadge: 'Progressive Path: Easiest to Hardest',
+        heroTitle: 'Master <span class="ltr-strict inline-block t-accent-text">C++</span> Step-by-Step in <span class="ltr-strict inline-block">Code::Blocks</span>',
+        heroDesc: 'Structured into 3 clear difficulty tiers (8 modules), followed by a 10-question Comprehensive Final Exam and a Dynamic Project Idea Generator that builds fresh C++ console challenges on every click.',
+        heroProgressText: (done, total) => `Completed ${done} of ${total} modules`,
+        heroStartBtn: 'Start Easiest Tier',
+        heroExamBtn: 'Comprehensive Exam',
+        heroProjectBtn: 'Dynamic Project Lab',
+        roadmapHeading: 'Difficulty Tiers (Easiest → Hardest)',
+        roadmapSubheading: 'Progress from Beginner to Intermediate to Advanced to unlock the Final Exam and Dynamic Project Lab.',
+        practiceUnlockBtn: (unlocked) => unlocked ? 'Preview Mode: ON' : 'Unlock Exam & Projects Preview',
+        resetProgressBtn: 'Reset All',
+        resetToast: 'All progress has been reset.',
+        completedBadge: 'Completed ✓',
+        startLessonBtn: 'Start Module',
+        reviewLessonBtn: 'Review Module',
+        examCardBadge: 'Capstone Assessment (10 Qs)',
+        examCardTitle: 'Comprehensive C++ Final Exam',
+        examCardDesc: 'Tests all 3 difficulty tiers using Multiple Choice, Spot the Bug, and Predict Output questions with instant explanations.',
+        examUnlockedMeta: 'Ready to take now!',
+        examLockedMeta: (rem) => `Complete all modules (${rem} remaining) or enable preview mode`,
+        examCtaOpen: 'Start Final Exam',
+        projectCardBadge: 'Ever-Changing Briefs',
+        projectCardTitle: 'Dynamic Project Idea Generator',
+        projectCardDesc: 'Generates a fresh, non-repetitive C++ console project each click with unique domain, mechanics, edge cases, and starter code.',
+        projectUnlockedMeta: 'Unlimited dynamic combinations',
+        projectLockedMeta: 'Unlocks after completing modules (or via preview)',
+        projectCtaOpen: 'Generate Project Idea',
+        unlockedPill: 'Unlocked ✓',
+        lockedPill: 'Locked 🔒',
+        ideBadge: 'Interactive Code::Blocks Tour',
+        ideTitle: '<span class="ltr-strict inline-block">Code::Blocks</span> Interface & New Project Guide',
+        ideSubtitle: 'Click numbered red pins on the IDE mockup to inspect each panel, or switch to step-by-step Console project setup.',
+        tabWorkspace: '1. IDE Workspace',
+        tabNewProject: '2. New Project Steps',
+        btnBackRoadmap: 'Back to Tiers',
+        stepOf: (c, t) => `Module ${c} of ${t}`,
+        statusDone: 'Completed ✓',
+        statusActive: 'In Progress',
+        conceptHeading: 'Core Idea Made Simple:',
+        fullCodeLabel: 'Complete Code::Blocks Example:',
+        copyCode: 'Copy Code',
+        copiedToast: 'Copied to clipboard!',
+        keywordsTitle: 'Keywords & Symbols Breakdown Cards',
+        keywordsSub: 'Every card answers 3 questions: What is it? Why do we need it? How do we use it?',
+        cardWhat: '1. What is it?',
+        cardWhy: '2. Why do we need it?',
+        cardHow: '3. How do we use it?',
+        quizBadge: 'Module Quiz',
+        quizHeading: 'End-of-Module Quiz (4 Questions)',
+        quizSubheading: 'Answer all questions for instant feedback and automatic progress saving.',
+        qTypes: { mcq: 'Multiple Choice', bug: 'Spot the Bug', output: 'Predict Output' },
+        correctLabel: 'Correct!',
+        wrongLabel: 'Incorrect!',
+        passBannerTitle: 'Great job! You mastered this module and are ready for the next step 🎉',
+        passBannerDesc: 'Your completion status has been saved locally.',
+        failBannerTitle: 'Recommended to review this module before moving forward 📚',
+        failBannerDesc: (topic) => `Consider reviewing (${topic}) and trying again.`,
+        retryBtn: 'Retry Quiz',
+        prevLesson: 'Previous',
+        nextLesson: 'Next Module',
+        finishToCapstone: 'Go to Final Exam & Projects',
+        finalExamBadge: 'Final Exam — All 3 Tiers',
+        finalExamTitle: 'Comprehensive C++ Final Exam',
+        finalExamDesc: '10 questions covering program structure, I/O, conditionals, loops, functions, and arrays.',
+        examLockTitle: 'Comprehensive Final Exam is Locked',
+        examLockDesc: 'Complete all 8 modules to unlock naturally, or enable Preview Mode to practice immediately.',
+        examUnlockNowBtn: 'Enable Preview & Start Exam',
+        projLabBadge: 'Dynamic Project Lab',
+        projLabTitle: 'Ever-Changing C++ Project Generator',
+        projLabDesc: 'Every click generates a unique console project brief with mechanics, test cases, and a starter C++ skeleton.',
+        projLockTitle: 'Dynamic Project Generator is Locked',
+        projLockDesc: 'Complete all 8 modules to unlock naturally, or enable Preview Mode to generate project ideas now.',
+        projUnlockNowBtn: 'Enable Preview & Generate Idea',
+        generateNewIdeaBtn: 'Generate Another Idea',
+        shortcutsTitle: 'Code::Blocks Keyboard Shortcuts'
+      }
+    };
+
+    /* ------------------------------------------------------------------------
+       3. THREE PROGRESSIVE DIFFICULTY TIERS (EASIEST -> HARDEST)
+       ------------------------------------------------------------------------ */
+    const DIFFICULTY_TIERS = [
+      {
+        id: 'beginner',
+        badgeColor: 'bg-emerald-500/20 text-emerald-400',
+        borderAccent: 'border-emerald-500/40',
+        title: { ar: 'المستوى 1: المبتدئ — الأسهل', en: 'Tier 1: Beginner — Easiest' },
+        subtitle: {
+          ar: 'تثبيت Code::Blocks، فهم هيكل الكود، وتخزين البيانات في المتغيرات.',
+          en: 'Setting up Code::Blocks, understanding program structure, and storing variables.'
+        },
+        deepDive: {
+          focusTitle: { ar: '1. محور المستوى والنموذج الذهني', en: '1. Level Focus & Mental Model' },
+          focusBody: {
+            ar: 'في هذا المستوى تبني الأساس المتين: تفهم كيف يترجم Code::Blocks ملف main.cpp إلى برنامج قابل للتنفيذ، وكيف يبدأ التنفيذ من int main()، وكيف تحجز صناديق منظمة في الذاكرة (المتغيرات) بنوع بيانات واضح قبل استخدام أي قيمة.',
+            en: 'Here you build your foundation: understand how Code::Blocks compiles main.cpp into an executable, how execution starts at int main(), and how typed memory boxes (variables) store values safely before use.'
+          },
+          rulesTitle: { ar: '2. قواعد عملية وأفضل الممارسات', en: '2. Practical Rules & Best Practices' },
+          rules: [
+            { ar: 'أعطِ كل متغير اسماً واضحاً يعبر عن معناه (مثل studentAge بدلاً من x1) وأسند له قيمة ابتدائية كلما أمكن.', en: 'Name variables clearly by purpose (e.g., studentAge instead of x1) and initialize values whenever possible.' },
+            { ar: 'لا تخلط بين علامات التنصيص: النصوص تستخدم " "، والحرف المفرد يستخدم \' \'.', en: 'Never mix quotes: strings use " " while a single char uses \' \'.' },
+            { ar: 'راجع سطر النهاية ; وأقواس { } دائماً قبل الضغط على F9 لتجنب أخطاء المترجم المبتدئة.', en: 'Always check semicolons ; and matching { } braces before pressing F9 to prevent syntax errors.' }
+          ],
+          patternsTitle: { ar: '3. أنماط وحالات استخدام عملية مصغرة', en: '3. Real-World Mini Use Cases & Patterns' },
+          patterns: [
+            {
+              name: { ar: 'بطاقة بيانات منتج أو طالب', en: 'Product or Student Profile Card' },
+              desc: { ar: 'تخزين الكود، السعر، الكمية، وحالة التوفر في متغيرات مناسبة ثم تجهيزها للطباعة.', en: 'Store item code, price, quantity, and availability in typed variables ready for display.' },
+              code: `int itemId = 104;\ndouble unitPrice = 19.99;\nchar grade = 'A';\nbool inStock = true;`
+            },
+            {
+              name: { ar: 'التحويل الآمن من كسر إلى عدد صحيح', en: 'Safe Truncation Awareness (double -> int)' },
+              desc: { ar: 'فهم أن إسناد قيمة عشرية إلى متغير int يقتطع الجزء العشري ولا يقربه.', en: 'Understand that assigning a decimal to an int truncates the fraction rather than rounding.' },
+              code: `double exactAvg = 89.85;\nint wholeAvg = exactAvg; // stores 89`
+            }
+          ],
+          ideTipTitle: { ar: '4. نصيحة سير العمل في Code::Blocks لهذا المستوى', en: '4. Code::Blocks Workflow Tip for Tier 1' },
+          ideTipBody: {
+            ar: 'فعّل التحذيرات (Compiler Warnings) من Settings -> Compiler -> Global compiler settings وراقب نافذة Build Messages بعد كل F9؛ التحذيرات تنبهك مبكراً إلى المتغيرات غير المستخدمة أو التحويلات الضمنية.',
+            en: 'Enable compiler warnings under Settings -> Compiler -> Global compiler settings and inspect Build Messages after pressing F9; warnings catch unused variables and implicit conversions early.'
+          },
+          checklistTitle: { ar: '5. قائمة التحقق قبل الانتقال للمستوى المتوسط', en: '5. Readiness Checklist Before Tier 2' },
+          checklist: [
+            { ar: 'أستطيع إنشاء مشروع Console جديد وتشغيله بـ F9 دون أخطاء.', en: 'I can create a new Console project and run it with F9 cleanly.' },
+            { ar: 'أفهم وظيفة #include <iostream> و int main() و ;.', en: 'I understand #include <iostream>, int main(), and semicolons ;.' },
+            { ar: 'أختار النوع المناسب (int, double, char, string, bool) لكل بيانات.', en: 'I pick int, double, char, string, and bool accurately for each data kind.' }
+          ]
+        },
+        moduleIds: [0, 1, 2]
+      },
+      {
+        id: 'intermediate',
+        badgeColor: 'bg-sky-500/20 text-sky-400',
+        borderAccent: 'border-sky-500/40',
+        title: { ar: 'المستوى 2: المتوسط', en: 'Tier 2: Intermediate' },
+        subtitle: {
+          ar: 'التفاعل مع المستخدم (cout / cin)، اتخاذ القرارات بالشروط، وتكرار العمليات بالحلقات.',
+          en: 'User I/O (cout/cin), branching logic with conditionals, and repeating tasks with loops.'
+        },
+        deepDive: {
+          focusTitle: { ar: '1. محور المستوى والنموذج الذهني', en: '1. Level Focus & Mental Model' },
+          focusBody: {
+            ar: 'ينتقل برنامجك هنا من مجرد طباعة ثابتة إلى برنامج تفاعلي يتخذ قرارات ويكرر المهام: يستقبل مدخلات المستخدم عبر cin، يختبر الحالات عبر if/else و switch، ويدير التكرار المنضبط عبر for و while و do-while.',
+            en: 'Your programs shift from static output to interactive decision-makers: read input with cin, branch via if/else and switch, and repeat tasks predictably with for, while, and do-while loops.'
+          },
+          rulesTitle: { ar: '2. قواعد عملية وأفضل الممارسات', en: '2. Practical Rules & Best Practices' },
+          rules: [
+            { ar: 'اطبع رسالة إرشادية واضحة قبل كل cin ليعرف المستخدم ما المطلوب إدخاله.', en: 'Always print a clear prompt before cin so the user knows what input is expected.' },
+            { ar: 'انتبه للفرق بين = (إسناد) و == (مقارنة)، وتأكد دائماً من تغير متغير الشرط داخل الحلقات لتفادي الحلقة اللانهائية.', en: 'Distinguish = (assignment) from == (equality), and always update loop variables to avoid infinite loops.' },
+            { ar: 'استخدم الأقواس المعقوفة { } حتى مع الجمل المفردة لتجنب أخطاء التعديل المستقبلي.', en: 'Use curly braces { } even on single-statement blocks to prevent future refactoring bugs.' }
+          ],
+          patternsTitle: { ar: '3. أنماط وحالات استخدام عملية مصغرة', en: '3. Real-World Mini Use Cases & Patterns' },
+          patterns: [
+            {
+              name: { ar: 'التحقق من صحة المدخلات (Input Validation)', en: 'Input Validation Loop (do-while)' },
+              desc: { ar: 'إعادة طلب درجة أو اختيار من المستخدم طالما كانت القيمة خارج النطاق المسموح.', en: 'Re-prompt the user until a score or menu choice falls within a valid range.' },
+              code: `int choice;\ndo {\n    cout << "Enter (1-3): ";\n    cin >> choice;\n} while (choice < 1 || choice > 3);`
+            },
+            {
+              name: { ar: 'قائمة أوامر مستمرة وحساب تراكمي', en: 'Menu Branching & Running Total' },
+              desc: { ar: 'الجمع التراكمي للأرقام داخل حلقة مع تخطي قيم معينة عبر continue.', en: 'Accumulate numbers in a loop while skipping specific values using continue.' },
+              code: `int sum = 0;\nfor (int i = 1; i <= 5; i++) {\n    if (i == 3) continue;\n    sum += i;\n}`
+            }
+          ],
+          ideTipTitle: { ar: '4. نصيحة سير العمل في Code::Blocks لهذا المستوى', en: '4. Code::Blocks Workflow Tip for Tier 2' },
+          ideTipBody: {
+            ar: 'عندما يعلق البرنامج في حلقة لا نهائية أو يتوقف بانتظار إدخال غير متوقع في نافذة Console، اضغط Ctrl+C داخل نافذة Console أو أغلقها ثم أعد البناء بـ F9 بعد إصلاح الشرط.',
+            en: 'If a loop hangs infinitely or waits unexpectedly in the Console window, press Ctrl+C or close the Console window, fix the loop condition, and press F9 to rebuild.'
+          },
+          checklistTitle: { ar: '5. قائمة التحقق قبل الانتقال للمستوى المتقدم', en: '5. Readiness Checklist Before Tier 3' },
+          checklist: [
+            { ar: 'أستخدم cout و cin و endl / \\n بثقة لتنسيق الإدخال والإخراج.', en: 'I use cout, cin, and endl / \\n cleanly for interactive I/O.' },
+            { ar: 'أبني شروطاً مركبة بـ && و || و == وأختار بين if/else و switch.', en: 'I write accurate conditions with &&, ||, and == and choose if/else vs switch.' },
+            { ar: 'أتحكم في حلقات for و while و do-while مع break و continue دون حلقات لا نهائية.', en: 'I control for, while, and do-while loops with break/continue safely.' }
+          ]
+        },
+        moduleIds: [3, 4, 5]
+      },
+      {
+        id: 'advanced',
+        badgeColor: 'bg-rose-500/20 text-rose-400',
+        borderAccent: 'border-rose-500/40',
+        title: { ar: 'المستوى 3: المتقدم — الأصعب', en: 'Tier 3: Advanced — Hardest' },
+        subtitle: {
+          ar: 'تقسيم البرامج إلى دوال قابلة لإعادة الاستخدام والتعامل مع المصفوفات والفهارس.',
+          en: 'Structuring reusable functions and working with arrays and zero-based indexing.'
+        },
+        deepDive: {
+          focusTitle: { ar: '1. محور المستوى والنموذج الذهني', en: '1. Level Focus & Mental Model' },
+          focusBody: {
+            ar: 'هنا تنتقل إلى التفكير الهندسي المنظم: تقسّم المشكلة الكبيرة إلى دوال صغيرة واضحة لكل منها مسؤولية محددة، وتتعامل مع مجموعات البيانات المتجانسة عبر المصفوفات مع الالتزام الصارم بالفهرس الصفري [0 .. size-1].',
+            en: 'Here you adopt modular engineering: decompose problems into focused, reusable functions and process collections of same-type data with arrays while strictly respecting 0-based bounds [0 .. size-1].'
+          },
+          rulesTitle: { ar: '2. قواعد عملية وأفضل الممارسات', en: '2. Practical Rules & Best Practices' },
+          rules: [
+            { ar: 'اجعل كل دالة تؤدي مهمة واضحة واحدة (مثل حساب المتوسط أو طباعة تقرير) وتعيد قيمة عبر return عند الحاجة.', en: 'Keep each function focused on one clear task (e.g., computing an average or printing a summary) and return values when needed.' },
+            { ar: 'شرط الحلقة على المصفوفة ذات الحجم N يكون دائماً i < N (وليس i <= N) لتجنب تجاوز الحدود.', en: 'Always loop over a size-N array using i < N (never i <= N) to avoid out-of-bounds memory access.' },
+            { ar: 'هيّئ المجمّعات التراكمية (مثل int sum = 0;) قبل الحلقة دائماً لتجنب القيم العشوائية.', en: 'Always initialize accumulators (like int sum = 0;) before loops to avoid garbage values.' }
+          ],
+          patternsTitle: { ar: '3. أنماط وحالات استخدام عملية مصغرة', en: '3. Real-World Mini Use Cases & Patterns' },
+          patterns: [
+            {
+              name: { ar: 'دالة مساعدة لحساب مجموع أو حد أقصى في مصفوفة', en: 'Helper Function for Array Aggregation / Max' },
+              desc: { ar: 'تمرير المصفوفة وحجمها إلى دالة مستقلة لإعادة استخدام المنطق في أكثر من موضع.', en: 'Pass an array and its size into a reusable helper function instead of duplicating loop logic.' },
+              code: `int findMax(int arr[], int n) {\n    int best = arr[0];\n    for (int i = 1; i < n; i++) {\n        if (arr[i] > best) best = arr[i];\n    }\n    return best;\n}`
+            },
+            {
+              name: { ar: 'عدّ العناصر المطابقة لشرط معين', en: 'Conditional Counting Over an Array' },
+              desc: { ar: 'فحص عناصر المصفوفة وحساب عدد الناجحين أو العناصر الأقل من حد التنبيه.', en: 'Scan array elements to count passing grades or low-stock items.' },
+              code: `int passed = 0;\nfor (int i = 0; i < 5; i++) {\n    if (grades[i] >= 50) passed++;\n}`
+            }
+          ],
+          ideTipTitle: { ar: '4. نصيحة سير العمل في Code::Blocks لهذا المستوى', en: '4. Code::Blocks Workflow Tip for Tier 3' },
+          ideTipBody: {
+            ar: 'استخدم Debug -> Start / Continue (F8) أو ضع نقطة توقف (Breakpoint) بالضغط بجانب رقم السطر في Code::Blocks لمراقبة قيم المتغيرات ومؤشر الحلقة i خطوة بخطوة عند تتبع المصفوفات والدوال.',
+            en: 'Use Debug -> Start / Continue (F8) or click next to a line number to set a breakpoint in Code::Blocks and inspect variables and loop index i step-by-step across functions and arrays.'
+          },
+          checklistTitle: { ar: '5. قائمة التحقق للامتحان الشامل والمشاريع', en: '5. Readiness Checklist for Exam & Projects' },
+          checklist: [
+            { ar: 'أكتب دوال بمعاملات (Parameters) وقيم مرجعة (return) وأخرى من نوع void.', en: 'I write functions with parameters, return values, and void return types.' },
+            { ar: 'أتعامل مع الفهرس الصفري للمصفوفة دون تجاوز حدودها [0 .. N-1].', en: 'I index arrays safely from 0 to N-1 without out-of-bounds errors.' },
+            { ar: 'أستطيع دمج الشروط والحلقات والدوال والمصفوفات في مشروع Console متكامل.', en: 'I can combine conditionals, loops, functions, and arrays into a full console project.' }
+          ]
+        },
+        moduleIds: [6, 7]
+      }
+    ];
+
+    /* ------------------------------------------------------------------------
+       4. COMPLETE 8 MODULES DATA (WITH 3-POINT KEYWORD CARDS & 4-Q QUIZZES)
+       ------------------------------------------------------------------------ */
+    const MODULES = [
+      {
+        id: 0,
+        tier: 'beginner',
+        icon: 'fa-laptop-code',
+        title: { ar: '1. تثبيت Code::Blocks والتعرف على الواجهة', en: '1. Code::Blocks Setup & IDE Tour' },
+        shortDesc: {
+          ar: 'تثبيت حزمة MinGW، إنشاء مشروع Console، وفهم أزرار Build و Run.',
+          en: 'Installing MinGW bundle, creating a Console app, and using Build & Run.'
+        },
+        concept: {
+          ar: 'لكتابة وتشغيل برامج C++ بسلاسة على ويندوز، نستخدم Code::Blocks مع مترجم MinGW. اكتب الكود في المحرر، اضغط F9 لترجمته وتشغيله، وراقب نافذة Logs لأي أخطاء ونافذة Console لرؤية النتيجة.',
+          en: 'To write and run C++ smoothly on Windows, we use Code::Blocks with the MinGW compiler. Write code in the editor, press F9 to Build & Run, check Logs for errors, and view results in the Console window.'
+        },
+        reviewTopic: { ar: 'اختصار F9 وملف التثبيت mingw', en: 'F9 shortcut and mingw installer' },
+        mainCode: `#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Code::Blocks is ready!" << endl;
+    return 0;
+}`,
+        mainOutput: `Code::Blocks is ready!`,
+        keywords: [
+          {
+            term: 'F9 (Build & Run)',
+            what: { ar: 'اختصار لوحة المفاتيح الأساسي في Code::Blocks لترجمة الكود ثم تشغيله فوراً.', en: 'The primary Code::Blocks shortcut that compiles your C++ code and runs it immediately.' },
+            why: { ar: 'يختصر خطوتي Build و Run في ضغطة زر واحدة أثناء التطوير والاختبار.', en: 'Combines compiling and executing into a single action while coding.' },
+            code: `// Press F9 in Code::Blocks after saving (Ctrl+S)`
+          },
+          {
+            term: 'Console Application',
+            what: { ar: 'قالب مشروع نصي يعمل داخل نافذة أوامر Console لإدخال البيانات وطباعة النتائج.', en: 'A text-mode project template running inside a Console window for I/O.' },
+            why: { ar: 'مثالي لتعلم منطق C++ والاختبارات العملية بسرعة دون تعقيد واجهات المستخدم.', en: 'Ideal for practicing C++ logic cleanly before GUI frameworks.' },
+            code: `// File -> New -> Project -> Console application -> C++`
+          }
+        ],
+        quiz: [
+          {
+            type: 'mcq',
+            q: { ar: 'أي نسخة من Code::Blocks يُنصح بتحميلها للمبتدئين؟', en: 'Which Code::Blocks installer is recommended for beginners?' },
+            options: [
+              { ar: 'النسخة التي تحتوي على mingw في اسم الملف', en: 'The installer with "mingw" included in its name' },
+              { ar: 'ملف نصي فارغ', en: 'A plain text file' },
+              { ar: 'نسخة بدون مترجم إطلاقاً', en: 'A compiler-less zip archive' }
+            ],
+            answer: 0,
+            explain: { ar: 'حزمة mingw تحتوي على مترجم C++ جاهز للعمل مباشرة.', en: 'The mingw bundle includes the GNU GCC C++ compiler ready to use.' }
+          },
+          {
+            type: 'mcq',
+            q: { ar: 'ما وظيفة نافذة Build Messages / Logs؟', en: 'What is the Build Messages / Logs panel used for?' },
+            options: [
+              { ar: 'عرض أخطاء الترجمة ورقم السطر والتحذيرات', en: 'Showing compiler errors, line numbers, and warnings' },
+              { ar: 'تغيير لون خلفية ويندوز', en: 'Changing Windows wallpaper' },
+              { ar: 'حذف ملفات المشروع', en: 'Deleting project files' }
+            ],
+            answer: 0,
+            explain: { ar: 'توضح لك أين وقع خطأ الكتابة (Syntax Error) لتصحيحه بسرعة.', en: 'Pinpoints syntax errors and line numbers so you can fix them quickly.' }
+          },
+          {
+            type: 'bug',
+            q: { ar: 'ضغطت F9 فظهر خطأ أن الملف السابق ما زال مفتوحاً أو قيد التشغيل. ما الحل السريع؟', en: 'You pressed F9 and got a permission/locked binary error because a previous run is still open. What should you do?' },
+            options: [
+              { ar: 'أغلق نافذة Console السوداء السابقة ثم أعد الضغط على F9', en: 'Close the open Console window first, then press F9 again' },
+              { ar: 'أعد تثبيت النظام', en: 'Reinstall the OS' },
+              { ar: 'احذف دالة main', en: 'Delete main()' }
+            ],
+            answer: 0,
+            explain: { ar: 'إغلاق نافذة الكونسول القديمة يحرر ملف .exe ليتمكن المترجم من تحديثه.', en: 'Closing the previous Console window unlocks the .exe so Build can overwrite it.' }
+          },
+          {
+            type: 'output',
+            q: { ar: 'ما معنى سطر "Process returned 0 (0x0)" في نافذة الكونسول؟', en: 'What does "Process returned 0 (0x0)" mean in the Console?' },
+            options: [
+              { ar: 'انتهى البرنامج بنجاح وأرجع 0 من main()', en: 'The program finished cleanly and returned 0 from main()' },
+              { ar: 'تعطل المعالج', en: 'CPU crashed' },
+              { ar: 'فشل الاتصال بالإنترنت', en: 'Network error' }
+            ],
+            answer: 0,
+            explain: { ar: 'القيمة 0 تعني نهاية تنفيذ سليمة بدون أخطاء تشغيل.', en: 'Return code 0 indicates normal termination without runtime errors.' }
+          }
+        ]
+      },
+      {
+        id: 1,
+        tier: 'beginner',
+        icon: 'fa-code',
+        title: { ar: '2. هيكل الكود الأساسي في C++', en: '2. Basic C++ Program Structure' },
+        shortDesc: {
+          ar: 'المكتبات، using namespace std، دالة int main، الأقواس { }، والفاصلة المنقوطة ;.',
+          en: 'Headers, using namespace std, int main(), curly braces { }, and semicolons ;.'
+        },
+        concept: {
+          ar: 'كل برنامج C++ يبدأ باستدعاء المكتبات مثل <iostream>، ثم نطاق std، ثم دالة int main() التي يبدأ منها التنفيذ. نضع الأوامر داخل { } وننهي كل أمر بـ ;.',
+          en: 'Every C++ program starts with headers like <iostream>, optional using namespace std, and int main() as the entry point. Statements sit inside { } and end with ;.'
+        },
+        reviewTopic: { ar: 'الفاصلة المنقوطة ; ودالة int main()', en: 'Semicolon ; and int main()' },
+        mainCode: `#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Step 1: Start" << endl;
+    cout << "Step 2: End";
+    return 0;
+}`,
+        mainOutput: `Step 1: Start
+Step 2: End`,
+        keywords: [
+          {
+            term: '#include <iostream>',
+            what: { ar: 'تعليمة تستدعي مكتبة الإدخال والإخراج القياسية قبل الترجمة.', en: 'Preprocessor directive that includes the standard Input/Output stream library.' },
+            why: { ar: 'تتيح لنا استخدام cout و cin للتواصل مع المستخدم.', en: 'Enables cout and cin streams in your program.' },
+            code: `#include <iostream>`
+          },
+          {
+            term: 'using namespace std;',
+            what: { ar: 'يسمح باستخدام أسماء المكتبة القياسية مباشرة دون كتابة std:: في كل مرة.', en: 'Brings standard library names into scope so you do not have to prefix std:: everywhere.' },
+            why: { ar: 'يجعل الكود أقصر وأسهل قراءة للمبتدئين.', en: 'Keeps beginner code concise and readable.' },
+            code: `using namespace std;`
+          },
+          {
+            term: 'int main() { }',
+            what: { ar: 'الدالة الرئيسية التي يبدأ منها الكمبيوتر تنفيذ البرنامج.', en: 'The main function where program execution begins.' },
+            why: { ar: 'بدون main() لن يعرف المترجم أين يبدأ تشغيل البرنامج.', en: 'Without main(), the compiler has no starting entry point.' },
+            code: `int main() {\n    return 0;\n}`
+          },
+          {
+            term: '; (Semicolon)',
+            what: { ar: 'علامة نهاية الجملة البرمجية في C++.', en: 'Statement terminator in C++.' },
+            why: { ar: 'تفصل بين الأوامر؛ نسيانها يسبب خطأ أثناء الترجمة.', en: 'Marks the end of a statement; omitting it causes a compile error.' },
+            code: `cout << "Hello";`
+          }
+        ],
+        quiz: [
+          {
+            type: 'bug',
+            q: { ar: 'اكتشف الخطأ في هذا الكود:\nint main() {\n  cout << "Hi"\n  return 0;\n}', en: 'Spot the bug:\nint main() {\n  cout << "Hi"\n  return 0;\n}' },
+            options: [
+              { ar: 'نسيان الفاصلة المنقوطة (;) بعد "Hi"', en: 'Missing semicolon (;) after "Hi"' },
+              { ar: 'يجب إزالة return 0;', en: 'Remove return 0;' },
+              { ar: 'استخدام { } خطأ', en: 'Curly braces are wrong' }
+            ],
+            answer: 0,
+            explain: { ar: 'كل أمر برمجي يجب أن ينتهي بفاصلة منقوطة (;).', en: 'Statements in C++ must terminate with a semicolon (;).' }
+          },
+          {
+            type: 'mcq',
+            q: { ar: 'ما الدالة التي يبدأ منها تنفيذ أي برنامج C++؟', en: 'Which function serves as the entry point of a C++ program?' },
+            options: [
+              { ar: 'int main()', en: 'int main()' },
+              { ar: 'start()', en: 'start()' },
+              { ar: 'begin()', en: 'begin()' }
+            ],
+            answer: 0,
+            explain: { ar: 'التنفيذ يبدأ دائماً من داخل دالة main().', en: 'Execution always starts inside main().' }
+          },
+          {
+            type: 'output',
+            q: { ar: 'ماذا يطبع الكود التالي؟\n// cout << "Hidden";\ncout << "Visible";', en: 'What does this output?\n// cout << "Hidden";\ncout << "Visible";' },
+            options: [
+              { ar: 'Visible فقط لأن السطر الأول تعليق //', en: 'Only "Visible" because the first line is a // comment' },
+              { ar: 'Hidden ثم Visible', en: 'Hidden then Visible' },
+              { ar: 'خطأ برمجي', en: 'Compile error' }
+            ],
+            answer: 0,
+            explain: { ar: 'التعليقات التي تبدأ بـ // يتجاهلها المترجم.', en: 'Comments starting with // are ignored by the compiler.' }
+          },
+          {
+            type: 'mcq',
+            q: { ar: 'ما وظيفة القوسين { و } حول أوامر الدالة؟', en: 'What do curly braces { } do around a function body?' },
+            options: [
+              { ar: 'تحديد بداية ونهاية كتلة الكود التابعة للدالة', en: 'Define the start and end of the function code block' },
+              { ar: 'إجراء عملية قسمة', en: 'Perform division' },
+              { ar: 'تعريف متغير نصي', en: 'Declare a string' }
+            ],
+            answer: 0,
+            explain: { ar: 'الأقواس المعقوفة تجمع الأوامر داخل كتلة واحدة.', en: 'Curly braces group statements into a single block.' }
+          }
+        ]
+      },
+      {
+        id: 2,
+        tier: 'beginner',
+        icon: 'fa-database',
+        title: { ar: '3. المتغيرات وأنواع البيانات', en: '3. Variables & Data Types' },
+        shortDesc: {
+          ar: 'تخزين الأرقام الصحيحة int، العشرية double، الحروف char، النصوص string، والمنطق bool.',
+          en: 'Storing integers (int), decimals (double), chars (char), strings (string), and bools.'
+        },
+        concept: {
+          ar: 'المتغير هو مساحة مسماة في الذاكرة لتخزين قيمة. اختيار نوع البيانات الصحيح يحدد نوع القيمة المسموحة: int للأعداد الصحيحة، double للكسور العشرية، char لحرف واحد، string للنص، و bool لـ true/false.',
+          en: 'A variable is a named memory location holding a value. Its type determines what it stores: int for integers, double for decimals, char for a single character, string for text, and bool for true/false.'
+        },
+        reviewTopic: { ar: 'أنواع البيانات int و double و char و bool', en: 'Data types int, double, char, and bool' },
+        mainCode: `#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int year = 2026;
+    double rating = 4.9;
+    char tier = 'A';
+    string course = "C++";
+    bool active = true;
+
+    cout << course << " (" << year << ") Rating: " << rating << endl;
+    return 0;
+}`,
+        mainOutput: `C++ (2026) Rating: 4.9`,
+        keywords: [
+          {
+            term: 'int',
+            what: { ar: 'نوع للأعداد الصحيحة بدون كسور مثل 10 أو -3.', en: 'Integer type for whole numbers without decimals, e.g., 10 or -3.' },
+            why: { ar: 'مناسب للعدادات والأعمار والأعداد الصحيحة.', en: 'Ideal for counters, ages, and whole counts.' },
+            code: `int count = 12;`
+          },
+          {
+            term: 'double',
+            what: { ar: 'نوع للأرقام العشرية ذات الفاصلة مثل 3.14 أو 99.5.', en: 'Double-precision floating-point type for decimal numbers.' },
+            why: { ar: 'يحافظ على الكسور العشرية بدقة عالية.', en: 'Preserves fractional decimal precision.' },
+            code: `double price = 14.50;`
+          },
+          {
+            term: 'char & string',
+            what: { ar: 'char يخزن حرفاً واحداً بين \' \'، بينما string يخزن نصاً كاملاً بين " ".', en: 'char stores one character in \' \'; string stores text in " ".' },
+            why: { ar: 'للتعامل مع الرموز الفردية مقابل الكلمات والجمل.', en: 'Separates single characters from full words or sentences.' },
+            code: `char code = 'X';\nstring title = "Academy";`
+          },
+          {
+            term: 'bool',
+            what: { ar: 'نوع منطقي يقبل true أو false فقط.', en: 'Boolean type holding only true or false.' },
+            why: { ar: 'أساسي في الشروط والحالات المنطقية.', en: 'Essential for conditions and state flags.' },
+            code: `bool isReady = true;`
+          }
+        ],
+        quiz: [
+          {
+            type: 'output',
+            q: { ar: 'ماذا يطبع الكود التالي؟\nint x = 9.8;\ncout << x;', en: 'What does this output?\nint x = 9.8;\ncout << x;' },
+            options: [
+              { ar: '9', en: '9' },
+              { ar: '10', en: '10' },
+              { ar: '9.8', en: '9.8' }
+            ],
+            answer: 0,
+            explain: { ar: 'نوع int يحذف الكسر العشري دون تقريب فيبقى 9.', en: 'int truncates the decimal fraction without rounding, leaving 9.' }
+          },
+          {
+            type: 'bug',
+            q: { ar: 'ما الخطأ في: char grade = "B"; ؟', en: 'What is wrong with: char grade = "B"; ?' },
+            options: [
+              { ar: 'يجب استخدام علامة تنصيص مفردة \'B\' وليس مزدوجة "B"', en: 'Single quotes \'B\' must be used for char, not double quotes "B"' },
+              { ar: 'لا يوجد متغير باسم grade', en: 'grade is reserved' },
+              { ar: 'يجب كتابة int بدلاً من char', en: 'Use int instead of char' }
+            ],
+            answer: 0,
+            explain: { ar: 'قيمة char تُكتب بين علامتي تنصيص مفردة \' \'.', en: 'char literals use single quotes \' \'.' }
+          },
+          {
+            type: 'mcq',
+            q: { ar: 'أي نوع نستخدم لتخزين عبارة "Hello World"؟', en: 'Which type stores the text "Hello World"?' },
+            options: [
+              { ar: 'string', en: 'string' },
+              { ar: 'int', en: 'int' },
+              { ar: 'bool', en: 'bool' }
+            ],
+            answer: 0,
+            explain: { ar: 'نوع string مخصص للنصوص والسلاسل الحرفية.', en: 'string stores sequences of characters (text).' }
+          },
+          {
+            type: 'mcq',
+            q: { ar: 'ما القيمتان الممكنتان لمتغير من نوع bool؟', en: 'What are the two possible values of a bool variable?' },
+            options: [
+              { ar: 'true و false', en: 'true and false' },
+              { ar: '0 و 9', en: '0 and 9' },
+              { ar: 'yes و no فقط كنصوص', en: 'yes and no' }
+            ],
+            answer: 0,
+            explain: { ar: 'المتغير المنطقي bool يحمل true أو false.', en: 'A bool holds either true or false.' }
+          }
+        ]
+      },
+      {
+        id: 3,
+        tier: 'intermediate',
+        icon: 'fa-keyboard',
+        title: { ar: '4. الإدخال والإخراج (cout, cin, endl, \\n)', en: '4. Input & Output (cout, cin, endl, \\n)' },
+        shortDesc: {
+          ar: 'طباعة المخرجات بـ cout، قراءة المدخلات بـ cin، والانتقال لسطر جديد بـ endl و \\n.',
+          en: 'Printing with cout, reading input with cin, and line breaks via endl and \\n.'
+        },
+        concept: {
+          ar: 'نستخدم cout << لطباعة البيانات على الشاشة، و cin >> لقراءة مدخلات المستخدم من لوحة المفاتيح وتخزينها في متغير. وللنزول إلى سطر جديد نستخدم endl أو \\n.',
+          en: 'Use cout << to output data to the screen and cin >> to read user input into a variable. Use endl or \\n to move to a new line.'
+        },
+        reviewTopic: { ar: 'اتجاه الأسهم << مع cout و >> مع cin', en: 'Arrow directions << with cout and >> with cin' },
+        mainCode: `#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b;
+    cout << "Enter two numbers: ";
+    cin >> a >> b;
+    cout << "Product = " << (a * b) << "\\n";
+    return 0;
+}`,
+        mainOutput: `Enter two numbers: 6 7
+Product = 42`,
+        keywords: [
+          {
+            term: 'cout <<',
+            what: { ar: 'أمر الإخراج القياسي لعرض النصوص والقيم على الشاشة.', en: 'Standard output stream with << to print text and values.' },
+            why: { ar: 'لإظهار الرسائل والنتائج للمستخدم.', en: 'Displays prompts and computed results to users.' },
+            code: `cout << "Total: " << 100;`
+          },
+          {
+            term: 'cin >>',
+            what: { ar: 'أمر الإدخال القياسي لاستقبال القيم التي يكتبها المستخدم.', en: 'Standard input stream with >> to read user input into variables.' },
+            why: { ar: 'يجعل البرنامج تفاعلياً يعتمد على مدخلات المستخدم.', en: 'Makes programs interactive using runtime user input.' },
+            code: `int age;\ncin >> age;`
+          },
+          {
+            term: 'endl & \\n',
+            what: { ar: 'أداتا الانتقال إلى سطر جديد في المخرجات.', en: 'Line-break tools: endl manipulator and \\n newline escape.' },
+            why: { ar: 'لتنظيم شكل المخرجات ومنع تلاصق الأسطر.', en: 'Keeps console output clean and readable across lines.' },
+            code: `cout << "First" << endl;\ncout << "Second\\n";`
+          }
+        ],
+        quiz: [
+          {
+            type: 'bug',
+            q: { ar: 'ما الخطأ في: int x; cin << x; ؟', en: 'What is wrong with: int x; cin << x; ?' },
+            options: [
+              { ar: 'يجب استخدام >> بدلاً من << مع cin', en: 'cin must use >> instead of <<' },
+              { ar: 'يجب حذف فاصلة السطر المنقوطة', en: 'Remove the semicolon' },
+              { ar: 'لا يمكن تعريف x كـ int', en: 'x cannot be int' }
+            ],
+            answer: 0,
+            explain: { ar: 'مع cin نستخدم >> لتوجيه القيمة المدخلة إلى المتغير.', en: 'cin extracts input into a variable using >>.' }
+          },
+          {
+            type: 'output',
+            q: { ar: 'ما ناتج: cout << 4 + 5; ؟', en: 'What is the output of: cout << 4 + 5; ?' },
+            options: [
+              { ar: '9', en: '9' },
+              { ar: '4 + 5', en: '4 + 5' },
+              { ar: '45', en: '45' }
+            ],
+            answer: 0,
+            explain: { ar: 'لعدم وجود علامتي تنصيص يتم جمع الرقمين ليطبع 9.', en: 'Without quotes, 4 + 5 evaluates numerically to 9.' }
+          },
+          {
+            type: 'mcq',
+            q: { ar: 'أين يُكتب رمز السطر الجديد \\n غالباً؟', en: 'Where is the \\n newline sequence commonly placed?' },
+            options: [
+              { ar: 'داخل سلسلة نصية بين علامتي تنصيص مثل "Hello\\n"', en: 'Inside string quotes such as "Hello\\n"' },
+              { ar: 'بدلاً من #include', en: 'Instead of #include' },
+              { ar: 'بعد كلمة return فقط', en: 'Only after return' }
+            ],
+            answer: 0,
+            explain: { ar: 'يُكتب \\n داخل النص المطبوع لإضافة سطر جديد.', en: '\\n is placed inside string literals to insert a newline.' }
+          },
+          {
+            type: 'output',
+            q: { ar: 'إذا أدخل المستخدم 10 للكود: int n; cin >> n; cout << n + 2; فما الناتج؟', en: 'If user enters 10 for: int n; cin >> n; cout << n + 2; what prints?' },
+            options: [
+              { ar: '12', en: '12' },
+              { ar: '102', en: '102' },
+              { ar: 'n + 2', en: 'n + 2' }
+            ],
+            answer: 0,
+            explain: { ar: '10 + 2 يساوي 12.', en: '10 + 2 equals 12.' }
+          }
+        ]
+      },
+      {
+        id: 4,
+        tier: 'intermediate',
+        icon: 'fa-code-branch',
+        title: { ar: '5. الجمل الشرطية (if / else / switch)', en: '5. Conditional Statements (if / else / switch)' },
+        shortDesc: {
+          ar: 'اتخاذ القرارات بناءً على الشروط، معاملات المقارنة، والربط المنطقي && و ||.',
+          en: 'Decision making with if/else/switch, comparison operators, and && / ||.'
+        },
+        concept: {
+          ar: 'تسمح الجمل الشرطية للبرنامج بتنفيذ كود معين فقط عند تحقق شرط. نستخدم if و else if و else للتدرج في الشروط، و switch للاختيار بين حالات ثابتة.',
+          en: 'Conditionals let programs choose paths based on true/false expressions. Use if/else if/else for ranges and conditions, and switch for fixed discrete choices.'
+        },
+        reviewTopic: { ar: 'الفرق بين = و == ومعاملات && و ||', en: 'Difference between = and == and logical && / ||' },
+        mainCode: `#include <iostream>
+using namespace std;
+
+int main() {
+    int marks = 78;
+    if (marks >= 50) {
+        cout << "Pass" << endl;
+    } else {
+        cout << "Fail" << endl;
+    }
+    return 0;
+}`,
+        mainOutput: `Pass`,
+        keywords: [
+          {
+            term: 'if / else if / else',
+            what: { ar: 'بنية شرطية لفحص الشروط وتنفيذ الفرع الصحيح.', en: 'Branching structure testing conditions and running the matching block.' },
+            why: { ar: 'لجعل البرنامج يتصرف بشكل مختلف حسب الحالة.', en: 'Enables conditional behavior depending on runtime values.' },
+            code: `if (x > 0) cout << "Positive";\nelse cout << "Non-positive";`
+          },
+          {
+            term: '==  !=  &&  ||',
+            what: { ar: '== يساوي، != لا يساوي، && تعني (و)، || تعني (أو).', en: '== equality, != inequality, && logical AND, || logical OR.' },
+            why: { ar: 'لبناء شروط دقيقة ومركبة.', en: 'Constructs accurate single and compound conditions.' },
+            code: `if (age >= 18 && age <= 65) {\n    cout << "Eligible";\n}`
+          },
+          {
+            term: 'switch / case / break',
+            what: { ar: 'اختيار متعدد يعتمد على قيمة متغير ومطابقتها مع case.', en: 'Multi-branch selection matching an expression against case labels.' },
+            why: { ar: 'ينظم القوائم والاختيارات الثابتة بشكل واضح.', en: 'Organizes fixed menu choices cleanly.' },
+            code: `switch (op) {\n    case '+': cout << 1 + 2; break;\n    default: cout << "Invalid";\n}`
+          }
+        ],
+        quiz: [
+          {
+            type: 'bug',
+            q: { ar: 'ما الخطأ في: if (x = 5) { cout << "Five"; } ؟', en: 'What is the bug in: if (x = 5) { cout << "Five"; } ?' },
+            options: [
+              { ar: 'استخدام = بدلاً من == للمقارنة', en: 'Using = instead of == for comparison' },
+              { ar: 'عدم وجود أقواس معقوفة', en: 'Missing braces' },
+              { ar: 'لا يوجد خطأ', en: 'No bug' }
+            ],
+            answer: 0,
+            explain: { ar: '= تسند القيمة 5 لـ x، بينما == تقارن هل x تساوي 5.', en: '= assigns 5 to x; == checks equality.' }
+          },
+          {
+            type: 'output',
+            q: { ar: 'إذا كان score = 40، ماذا يطبع: if (score >= 50) cout << "OK"; else cout << "Retry"; ؟', en: 'If score = 40, what prints: if (score >= 50) cout << "OK"; else cout << "Retry"; ?' },
+            options: [
+              { ar: 'Retry', en: 'Retry' },
+              { ar: 'OK', en: 'OK' },
+              { ar: '40', en: '40' }
+            ],
+            answer: 0,
+            explain: { ar: '40 ليست أكبر أو تساوي 50، فينفذ فرع else ويطبع Retry.', en: '40 >= 50 is false, so else runs and prints Retry.' }
+          },
+          {
+            type: 'mcq',
+            q: { ar: 'متى يكون ناتج (A && B) صحيحاً (true)؟', en: 'When is (A && B) true?' },
+            options: [
+              { ar: 'عندما يكون A صحيحاً و B صحيحاً معاً', en: 'Only when both A and B are true' },
+              { ar: 'عندما يكون أحدهما فقط صحيحاً', en: 'When only one is true' },
+              { ar: 'دائماً', en: 'Always' }
+            ],
+            answer: 0,
+            explain: { ar: 'معامل && يشترط تحقق الشرطين معاً.', en: 'Logical AND (&&) requires both operands to be true.' }
+          },
+          {
+            type: 'mcq',
+            q: { ar: 'ماذا يحدث إذا نسينا break في نهاية case داخل switch؟', en: 'What happens if break is omitted at the end of a switch case?' },
+            options: [
+              { ar: 'يستمر التنفيذ إلى الحالة التالية (Fall-through)', en: 'Execution falls through into the next case' },
+              { ar: 'يُحذف البرنامج', en: 'Deletes program' },
+              { ar: 'ينعكس ترتيب الأرقام', en: 'Reverses numbers' }
+            ],
+            answer: 0,
+            explain: { ar: 'بدون break يكمل البرنامج تنفيذ الأسطر في الـ case التالية.', en: 'Without break, control falls through to the next case.' }
+          }
+        ]
+      },
+      {
+        id: 5,
+        tier: 'intermediate',
+        icon: 'fa-repeat',
+        title: { ar: '6. الحلقات التكرارية (for / while / do-while)', en: '6. Loops (for / while / do-while)' },
+        shortDesc: {
+          ar: 'تكرار الأوامر بذكاء، التحكم بالعداد، وتجنب الحلقات اللانهائية.',
+          en: 'Repeating code cleanly, updating loop counters, and avoiding infinite loops.'
+        },
+        concept: {
+          ar: 'تُستخدم الحلقات لتنفيذ كود عدة مرات دون تكرار كتابته. نستخدم for عندما نعرف عدد مرات التكرار، و while عندما نكرر طالما الشرط محقق، و do-while إذا أردنا التنفيذ مرة واحدة على الأقل.',
+          en: 'Loops repeat code without duplication. Use for for known counts, while for condition-driven repetition, and do-while when the body must run at least once.'
+        },
+        reviewTopic: { ar: 'تحديث العداد لتجنب الحلقة اللانهائية', en: 'Updating the loop counter to avoid infinite loops' },
+        mainCode: `#include <iostream>
+using namespace std;
+
+int main() {
+    for (int i = 1; i <= 3; i++) {
+        cout << "Loop " << i << endl;
+    }
+    return 0;
+}`,
+        mainOutput: `Loop 1
+Loop 2
+Loop 3`,
+        keywords: [
+          {
+            term: 'for (init; cond; step)',
+            what: { ar: 'حلقة منظمة تحدد البداية، شرط الاستمرار، وخطوة الزيادة/النقصان.', en: 'Loop structure combining initialization, condition, and step update.' },
+            why: { ar: 'مثالية للتكرار بعدد خطوات معروف.', en: 'Ideal when iteration count is known.' },
+            code: `for (int i = 0; i < 3; i++) {\n    cout << i;\n}`
+          },
+          {
+            term: 'while & do-while',
+            what: { ar: 'while تفحص الشرط قبل كل دورة، و do-while تفحص الشرط بعد الدورة الأولى.', en: 'while checks condition before each run; do-while checks after the first run.' },
+            why: { ar: 'للتكرار المرتبط بشرط متغير أو إدخال المستخدم.', en: 'Great for condition-controlled loops and input prompts.' },
+            code: `int k = 2;\nwhile (k > 0) {\n    cout << k;\n    k--;\n}`
+          },
+          {
+            term: 'break & continue',
+            what: { ar: 'break تخرج من الحلقة فوراً، و continue تتخطى الدورة الحالية.', en: 'break exits the loop immediately; continue skips to the next iteration.' },
+            why: { ar: 'للتحكم الدقيق في مسار التكرار.', en: 'Gives fine control over loop flow.' },
+            code: `for (int i = 1; i <= 4; i++) {\n    if (i == 2) continue;\n    cout << i;\n}`
+          }
+        ],
+        quiz: [
+          {
+            type: 'output',
+            q: { ar: 'كم مرة يُطبع "C++" في: for (int i = 0; i < 3; i++) cout << "C++"; ؟', en: 'How many times does "C++" print for: for (int i = 0; i < 3; i++) cout << "C++"; ?' },
+            options: [
+              { ar: '3 مرات (i = 0, 1, 2)', en: '3 times (i = 0, 1, 2)' },
+              { ar: '2 مرة', en: '2 times' },
+              { ar: '4 مرات', en: '4 times' }
+            ],
+            answer: 0,
+            explain: { ar: 'تعمل الحلقة لقيم i = 0, 1, 2 ثم تتوقف عند i = 3.', en: 'i runs for 0, 1, and 2, stopping when i becomes 3.' }
+          },
+          {
+            type: 'bug',
+            q: { ar: 'ما مشكلة: int i = 1; while (i > 0) { cout << i; i++; } ؟', en: 'What is the issue with: int i = 1; while (i > 0) { cout << i; i++; } ?' },
+            options: [
+              { ar: 'الشرط i > 0 يبقى صحيحاً فتصبح حلقة لا نهائية', en: 'Condition i > 0 stays true, causing an infinite loop' },
+              { ar: 'i++ غير مسموحة', en: 'i++ is invalid' },
+              { ar: 'لا يطبع شيئاً', en: 'Prints nothing' }
+            ],
+            answer: 0,
+            explain: { ar: 'زيادة i تجعلها أكبر من 0 باستمرار فلا يتوقف الشرط.', en: 'Incrementing i keeps i > 0 true indefinitely.' }
+          },
+          {
+            type: 'output',
+            q: { ar: 'ماذا يطبع: for (int i = 1; i <= 4; i++) { if (i == 3) continue; cout << i; } ؟', en: 'What prints: for (int i = 1; i <= 4; i++) { if (i == 3) continue; cout << i; } ?' },
+            options: [
+              { ar: '124', en: '124' },
+              { ar: '1234', en: '1234' },
+              { ar: '12', en: '12' }
+            ],
+            answer: 0,
+            explain: { ar: 'تخطى continue الرقم 3 وطبع 1، 2، 4.', en: 'continue skips 3, printing 1, 2, and 4.' }
+          },
+          {
+            type: 'mcq',
+            q: { ar: 'كم مرة ينفذ جسم do-while إذا كان الشرط خاطئاً منذ البداية؟', en: 'How many times does a do-while body run if its condition is initially false?' },
+            options: [
+              { ar: 'مرة واحدة على الأقل', en: 'At least once' },
+              { ar: 'صفر مرة', en: 'Zero times' },
+              { ar: 'عشر مرات', en: 'Ten times' }
+            ],
+            answer: 0,
+            explain: { ar: 'لأن الشرط يُفحص بعد تنفيذ الكود لأول مرة.', en: 'Because the condition is evaluated after the first execution.' }
+          }
+        ]
+      },
+      {
+        id: 6,
+        tier: 'advanced',
+        icon: 'fa-gears',
+        title: { ar: '7. الدوال البرمجية (Functions)', en: '7. Functions in C++' },
+        shortDesc: {
+          ar: 'بناء دوال تقبل مدخلات (Parameters) وتُرجع قيمة (return) أو تنفذ مهام (void).',
+          en: 'Writing functions with parameters, return values, and void actions.'
+        },
+        concept: {
+          ar: 'الدالة وحدة كود مستقلة تؤدي مهمة محددة. تستقبل مدخلات (Parameters) وتعيد نتيجة عبر return إذا كان نوعها مثل int، أو لا تعيد قيمة إذا كان نوعها void.',
+          en: 'A function is a reusable block performing a specific task. It accepts parameters and returns a value via return (for types like int) or returns nothing (void).'
+        },
+        reviewTopic: { ar: 'معاملات الدالة وأمر return وقيمة void', en: 'Parameters, return statement, and void' },
+        mainCode: `#include <iostream>
+using namespace std;
+
+int maxOfTwo(int a, int b) {
+    if (a > b) return a;
+    return b;
+}
+
+int main() {
+    cout << "Max = " << maxOfTwo(14, 29) << endl;
+    return 0;
+}`,
+        mainOutput: `Max = 29`,
+        keywords: [
+          {
+            term: 'Return Type & return',
+            what: { ar: 'نوع الناتج الذي تعيده الدالة وأمر return لإرسال القيمة.', en: 'The function’s output type and the return statement sending back a value.' },
+            why: { ar: 'لاستخدام نتيجة الدالة في متغيرات أو حسابات أخرى.', en: 'Lets callers capture and use computed results.' },
+            code: `int add(int x, int y) {\n    return x + y;\n}`
+          },
+          {
+            term: 'void',
+            what: { ar: 'نوع إرجاع يعني أن الدالة لا تُرجع قيمة.', en: 'Return type indicating the function does not return a value.' },
+            why: { ar: 'مناسب للدوال التي تطبع رسائل أو تنفذ إجراء مباشراً.', en: 'Used for procedures like printing banners or menus.' },
+            code: `void banner() {\n    cout << "=== Menu ===\\n";\n}`
+          },
+          {
+            term: 'Parameters',
+            what: { ar: 'متغيرات تستقبل القيم الممررة عند استدعاء الدالة.', en: 'Input variables inside parentheses receiving arguments on call.' },
+            why: { ar: 'تجعل الدالة قابلة للاستخدام مع بيانات مختلفة.', en: 'Enables the same function to work on different inputs.' },
+            code: `int square(int n) { return n * n; }`
+          }
+        ],
+        quiz: [
+          {
+            type: 'output',
+            q: { ar: 'ما ناتج: int f(int x) { return x + 5; } int main() { cout << f(10); } ؟', en: 'What is output: int f(int x) { return x + 5; } int main() { cout << f(10); } ?' },
+            options: [
+              { ar: '15', en: '15' },
+              { ar: '10', en: '10' },
+              { ar: '5', en: '5' }
+            ],
+            answer: 0,
+            explain: { ar: 'تستقبل الدالة 10 وتُرجع 10 + 5 = 15.', en: 'f(10) computes 10 + 5 and returns 15.' }
+          },
+          {
+            type: 'mcq',
+            q: { ar: 'متى نكتب void كنوع إرجاع للدالة؟', en: 'When is void used as a function return type?' },
+            options: [
+              { ar: 'عندما لا تُرجع الدالة أي قيمة', en: 'When the function returns no value' },
+              { ar: 'عندما تُرجع عدداً صحيحاً', en: 'When it returns an int' },
+              { ar: 'عندما تكون بلا أقواس', en: 'When it has no parentheses' }
+            ],
+            answer: 0,
+            explain: { ar: 'كلمة void تعني عدم إرجاع قيمة.', en: 'void means no value is returned.' }
+          },
+          {
+            type: 'bug',
+            q: { ar: 'ما الخطأ في: int calc() { int s = 3 + 4; } ؟', en: 'What is missing in: int calc() { int s = 3 + 4; } ?' },
+            options: [
+              { ar: 'نقص أمر return لإرجاع قيمة من نوع int', en: 'Missing return statement for an int function' },
+              { ar: 'لا يمكن جمع 3 + 4', en: 'Cannot add 3 + 4' },
+              { ar: 'يجب كتابة void calc()', en: 'Must be void' }
+            ],
+            answer: 0,
+            explain: { ar: 'الدالة ذات النوع int يجب أن تحتوي على return لقيمة صحيحة.', en: 'A non-void int function must return an int value.' }
+          },
+          {
+            type: 'mcq',
+            q: { ar: 'كيف نشغّل دالة اسمها printMenu() بعد تعريفها؟', en: 'How do you invoke a defined function named printMenu()?' },
+            options: [
+              { ar: 'باستدعائها: printMenu();', en: 'By calling it: printMenu();' },
+              { ar: 'بكتابة اسمها بدون أقواس فقط', en: 'Writing its name with no parentheses' },
+              { ar: 'تعمل تلقائياً قبل main', en: 'Runs automatically before main' }
+            ],
+            answer: 0,
+            explain: { ar: 'نستدعي الدالة بكتابة اسمها متبوعاً بأقواس () وفاصلة منقوطة ;.', en: 'Call a function using its name, parentheses (), and semicolon ;.' }
+          }
+        ]
+      },
+      {
+        id: 7,
+        tier: 'advanced',
+        icon: 'fa-table-cells',
+        title: { ar: '8. المصفوفات (Arrays)', en: '8. Arrays in C++' },
+        shortDesc: {
+          ar: 'تخزين عدة قيم من نفس النوع في مصفوفة والوصول إليها عبر الفهرس الصفري [0].',
+          en: 'Storing multiple values of the same type and accessing them via 0-based indices.'
+        },
+        concept: {
+          ar: 'المصفوفة تخزن مجموعة من العناصر المتجانسة في مواقع متتالية في الذاكرة. يبدأ الفهرس (Index) دائماً من 0، فإذا كان حجم المصفوفة 4 فالعناصر هي [0] و [1] و [2] و [3].',
+          en: 'An array stores multiple elements of the same type in contiguous memory. Indexing starts at 0, so a size-4 array has indices 0, 1, 2, and 3.'
+        },
+        reviewTopic: { ar: 'الفهرس الصفري [0] وتجنب تجاوز الحدود [N]', en: 'Zero-based index [0] and avoiding out-of-bounds access' },
+        mainCode: `#include <iostream>
+using namespace std;
+
+int main() {
+    int arr[3] = {10, 20, 30};
+    int sum = 0;
+    for (int i = 0; i < 3; i++) {
+        sum += arr[i];
+    }
+    cout << "Sum = " << sum << endl;
+    return 0;
+}`,
+        mainOutput: `Sum = 60`,
+        keywords: [
+          {
+            term: 'type arr[N];',
+            what: { ar: 'تعريف مصفوفة من نوع معين وسعة ثابتة N.', en: 'Declares an array of a given type with fixed size N.' },
+            why: { ar: 'لتخزين قائمة بيانات بدل عشرات المتغيرات المنفصلة.', en: 'Stores a collection of items under a single variable name.' },
+            code: `int scores[4] = {80, 85, 90, 95};`
+          },
+          {
+            term: 'Zero-Based Index [i]',
+            what: { ar: 'رقم موقع العنصر داخل المصفوفة ويبدأ من 0 وينتهي عند N-1.', en: 'Element position starting at 0 up to N-1.' },
+            why: { ar: 'للقراءة أو التعديل على عنصر محدد بدقة.', en: 'Reads or modifies a specific element by index.' },
+            code: `scores[0] = 88; // First element`
+          }
+        ],
+        quiz: [
+          {
+            type: 'output',
+            q: { ar: 'ماذا يطبع: int a[3] = {5, 15, 25}; cout << a[1]; ؟', en: 'What prints: int a[3] = {5, 15, 25}; cout << a[1]; ?' },
+            options: [
+              { ar: '15', en: '15' },
+              { ar: '5', en: '5' },
+              { ar: '25', en: '25' }
+            ],
+            answer: 0,
+            explain: { ar: 'a[0] هو 5 و a[1] هو 15.', en: 'a[0] is 5 and a[1] is 15.' }
+          },
+          {
+            type: 'mcq',
+            q: { ar: 'ما هو فهرس آخر عنصر في مصفوفة حجمها 6: int x[6]; ؟', en: 'What is the last valid index in int x[6]; ?' },
+            options: [
+              { ar: '5', en: '5' },
+              { ar: '6', en: '6' },
+              { ar: '0', en: '0' }
+            ],
+            answer: 0,
+            explain: { ar: 'الفهارس من 0 إلى 5 (6 عناصر).', en: 'Indices run from 0 to N-1, which is 5.' }
+          },
+          {
+            type: 'bug',
+            q: { ar: 'ما الخطأ في: int a[2] = {1, 2}; cout << a[2]; ؟', en: 'What is wrong with: int a[2] = {1, 2}; cout << a[2]; ?' },
+            options: [
+              { ar: 'تجاوز حدود المصفوفة؛ الفهارس المتاحة هي 0 و 1 فقط', en: 'Out-of-bounds access; valid indices are only 0 and 1' },
+              { ar: 'المصفوفة لا تقبل الرقم 2', en: '2 is forbidden' },
+              { ar: 'نقص مكتبة iostream', en: 'Missing iostream' }
+            ],
+            answer: 0,
+            explain: { ar: 'الوصول إلى a[2] يخرج عن حدود المصفوفة ذات الحجم 2.', en: 'a[2] is out of bounds for an array of size 2.' }
+          },
+          {
+            type: 'output',
+            q: { ar: 'ماذا يطبع: int a[2] = {3, 7}; cout << a[0] + a[1]; ؟', en: 'What prints: int a[2] = {3, 7}; cout << a[0] + a[1]; ?' },
+            options: [
+              { ar: '10', en: '10' },
+              { ar: '37', en: '37' },
+              { ar: '4', en: '4' }
+            ],
+            answer: 0,
+            explain: { ar: '3 + 7 يساوي 10.', en: '3 + 7 equals 10.' }
+          }
+        ]
+      }
+    ];
+
+    /* ------------------------------------------------------------------------
+       5. COMPREHENSIVE FINAL EXAM (10 QUESTIONS ACROSS ALL 3 TIERS)
+       ------------------------------------------------------------------------ */
+    const FINAL_EXAM_QUESTIONS = [
+      {
+        tier: 'beginner',
+        type: 'mcq',
+        q: { ar: 'ما هو اختصار Build & Run في Code::Blocks؟', en: 'What is the Build & Run shortcut in Code::Blocks?' },
+        options: [{ ar: 'F9', en: 'F9' }, { ar: 'F1', en: 'F1' }, { ar: 'Ctrl + Q', en: 'Ctrl + Q' }],
+        answer: 0,
+        explain: { ar: 'F9 يترجم الكود ويشغله مباشرة.', en: 'F9 builds and runs your program.' }
+      },
+      {
+        tier: 'beginner',
+        type: 'bug',
+        q: { ar: 'ما الخطأ في: int main() { cout << "Hi" return 0; }', en: 'Spot the bug: int main() { cout << "Hi" return 0; }' },
+        options: [
+          { ar: 'نسيان الفاصلة المنقوطة ; بعد "Hi"', en: 'Missing semicolon ; after "Hi"' },
+          { ar: 'نقص #include <string>', en: 'Missing <string>' },
+          { ar: 'اسم main خطأ', en: 'Invalid main name' }
+        ],
+        answer: 0,
+        explain: { ar: 'يجب إنهاء جملة cout بفاصلة منقوطة ;.', en: 'Every statement ends with ;.' }
+      },
+      {
+        tier: 'beginner',
+        type: 'output',
+        q: { ar: 'ماذا يطبع: int n = 4.7; cout << n;', en: 'Output of: int n = 4.7; cout << n;' },
+        options: [{ ar: '4', en: '4' }, { ar: '5', en: '5' }, { ar: '4.7', en: '4.7' }],
+        answer: 0,
+        explain: { ar: 'نوع int يحذف الجزء العشري فيبقى 4.', en: 'int truncates decimals to 4.' }
+      },
+      {
+        tier: 'intermediate',
+        type: 'bug',
+        q: { ar: 'ما الخطأ في: int age; cin << age;', en: 'Spot the bug: int age; cin << age;' },
+        options: [
+          { ar: 'يجب استخدام >> مع cin وليس <<', en: 'cin must use >>, not <<' },
+          { ar: 'age يجب أن يكون double', en: 'age must be double' },
+          { ar: 'لا يوجد خطأ', en: 'No bug' }
+        ],
+        answer: 0,
+        explain: { ar: 'cin تأخذ القيمة إلى المتغير باستخدام >>.', en: 'cin uses >> to extract input into a variable.' }
+      },
+      {
+        tier: 'intermediate',
+        type: 'output',
+        q: { ar: 'ماذا يطبع: int x = 12; if (x > 10 && x < 15) cout << "In"; else cout << "Out";', en: 'Output of: int x = 12; if (x > 10 && x < 15) cout << "In"; else cout << "Out";' },
+        options: [{ ar: 'In', en: 'In' }, { ar: 'Out', en: 'Out' }, { ar: '12', en: '12' }],
+        answer: 0,
+        explain: { ar: '12 أكبر من 10 وأصغر من 15 فكلا الشرطين صحيح.', en: '12 > 10 and 12 < 15 are both true.' }
+      },
+      {
+        tier: 'intermediate',
+        type: 'mcq',
+        q: { ar: 'ما الذي يسبب حلقة لا نهائية (Infinite Loop)؟', en: 'What causes an infinite loop?' },
+        options: [
+          { ar: 'شرط يبقى صحيحاً دائماً ولا يتغير ليصبح خاطئاً', en: 'A loop condition that never becomes false' },
+          { ar: 'استخدام break داخل الشرط', en: 'Using break inside a condition' },
+          { ar: 'تعريف متغير int', en: 'Declaring an int variable' }
+        ],
+        answer: 0,
+        explain: { ar: 'إذا لم يتغير شرط التوقف فستستمر الحلقة بلا نهاية.', en: 'If the termination condition is never reached, the loop runs forever.' }
+      },
+      {
+        tier: 'intermediate',
+        type: 'output',
+        q: { ar: 'كم مرة يُطبع * في: for (int i = 1; i <= 5; i++) cout << "*";', en: 'How many * print for: for (int i = 1; i <= 5; i++) cout << "*";' },
+        options: [{ ar: '5', en: '5' }, { ar: '4', en: '4' }, { ar: '6', en: '6' }],
+        answer: 0,
+        explain: { ar: 'من i = 1 إلى i = 5 يوجد 5 تكرارات.', en: 'i goes from 1 through 5 inclusive (5 iterations).' }
+      },
+      {
+        tier: 'advanced',
+        type: 'output',
+        q: { ar: 'ماذا يطبع: int dbl(int x) { return x * 2; } int main() { cout << dbl(6); }', en: 'Output of: int dbl(int x) { return x * 2; } int main() { cout << dbl(6); }' },
+        options: [{ ar: '12', en: '12' }, { ar: '8', en: '8' }, { ar: '62', en: '62' }],
+        answer: 0,
+        explain: { ar: 'تُرجع الدالة 6 * 2 = 12.', en: 'dbl(6) returns 6 * 2 = 12.' }
+      },
+      {
+        tier: 'advanced',
+        type: 'mcq',
+        q: { ar: 'ما نوع الدالة التي لا تُرجع أي قيمة؟', en: 'Which return type indicates a function returns no value?' },
+        options: [{ ar: 'void', en: 'void' }, { ar: 'int', en: 'int' }, { ar: 'double', en: 'double' }],
+        answer: 0,
+        explain: { ar: 'void تُستخدم للدوال التي لا تُرجع قيمة.', en: 'void means no return value.' }
+      },
+      {
+        tier: 'advanced',
+        type: 'output',
+        q: { ar: 'ماذا يطبع: int arr[4] = {2, 4, 6, 8}; cout << arr[0] + arr[3];', en: 'Output of: int arr[4] = {2, 4, 6, 8}; cout << arr[0] + arr[3];' },
+        options: [{ ar: '10', en: '10' }, { ar: '8', en: '8' }, { ar: '6', en: '6' }],
+        answer: 0,
+        explain: { ar: 'arr[0] = 2 و arr[3] = 8، ومجموعهما 10.', en: 'arr[0] is 2 and arr[3] is 8; sum is 10.' }
+      }
+    ];
+
+    /* ------------------------------------------------------------------------
+       6. DYNAMIC PROJECT IDEA GENERATOR ENGINE (NON-REPETITIVE COMBINATIONS)
+       ------------------------------------------------------------------------ */
+    const PROJECT_DOMAINS = [
+      {
+        id: 'grades',
+        title: { ar: 'نظام تحليل درجات الطلاب والمعدل', en: 'Student Grades & GPA Analyzer' },
+        desc: {
+          ar: 'برنامج Console يدخل درجات الطلاب، يحسب المتوسط، يحدد التقدير، ويعرض أعلى وأقل درجة.',
+          en: 'Console app that reads student scores, calculates averages, assigns grades, and finds min/max scores.'
+        },
+        arrayName: 'scores',
+        defaultVal: '85',
+        calcLabel: 'average'
+      },
+      {
+        id: 'atm',
+        title: { ar: 'محاكي الصراف الآلي (ATM) وحماية PIN', en: 'Smart ATM & PIN Security Simulator' },
+        desc: {
+          ar: 'يحاكي جهاز صراف آلي يتحقق من رمز PIN، ويسمح بالإيداع والسحب وعرض الرصيد مع التحقق من كفاية الرصيد.',
+          en: 'Simulates an ATM with PIN verification, deposits, withdrawals, and balance/overdraft validation.'
+        },
+        arrayName: 'transactions',
+        defaultVal: '500',
+        calcLabel: 'balance'
+      },
+      {
+        id: 'cinema',
+        title: { ar: 'نظام حجز مقاعد قاعة سينما', en: 'Cinema Seat Reservation Tracker' },
+        desc: {
+          ar: 'يدير صفاً من المقاعد (متاح/محجوز) عبر مصفوفة، ويتيح حجز مقعد، إلغاء حجز، وحساب إجمالي التذاكر.',
+          en: 'Tracks a row of seats (available vs booked) via an array, supporting booking, cancellation, and revenue totals.'
+        },
+        arrayName: 'seats',
+        defaultVal: '1',
+        calcLabel: 'bookedCount'
+      },
+      {
+        id: 'inventory',
+        title: { ar: 'مراقب مخزون المتجر وتنبيه النواقص', en: 'Store Inventory & Low-Stock Alert System' },
+        desc: {
+          ar: 'يخزن كميات المنتجات في مصفوفة ويطبع تنبيهاً للمنتجات التي انخفض مخزونها عن الحد الآمن.',
+          en: 'Stores product quantities in an array and flags items falling below a low-stock threshold.'
+        },
+        arrayName: 'stock',
+        defaultVal: '12',
+        calcLabel: 'lowStockCount'
+      },
+      {
+        id: 'expenses',
+        title: { ar: 'موزع المصاريف والميزانية اليومية', en: 'Daily Budget & Expense Splitter' },
+        desc: {
+          ar: 'يسجل مصاريف اليوم في مصفوفة، يحسب المجموع والمتبقي من الميزانية، ويحذر عند تجاوز الحد.',
+          en: 'Logs daily expenses in an array, computes total spent and remaining budget, and warns if over budget.'
+        },
+        arrayName: 'expenses',
+        defaultVal: '35',
+        calcLabel: 'remaining'
+      },
+      {
+        id: 'quizbot',
+        title: { ar: 'لعبة الأسئلة التفاعلية وحساب النقاط', en: 'Interactive Trivia Score Engine' },
+        desc: {
+          ar: 'يطرح مجموعة أسئلة رقمية، يجمع نقاط الإجابات الصحيحة، ويعرض تقريراً نهائياً بالأداء.',
+          en: 'Runs a numeric answer challenge, tallies points per round, and prints a performance summary.'
+        },
+        arrayName: 'points',
+        defaultVal: '10',
+        calcLabel: 'totalPoints'
+      }
+    ];
+
+    const PROJECT_TWISTS = [
+      {
+        tag: { ar: 'إضافة قائمة أوامر (Menu Loop)', en: 'Menu Loop Twist' },
+        rule: {
+          ar: 'استخدم حلقة while مع switch لعرض قائمة خيارات مستمرة حتى يختار المستخدم الخروج (0).',
+          en: 'Use a while loop + switch menu so the user can run multiple actions until choosing 0 to exit.'
+        },
+        edgeCase: {
+          ar: 'اختبر إدخال رقم سالب أو خيار غير موجود في القائمة.',
+          en: 'Test negative inputs or an out-of-range menu option.'
+        }
+      },
+      {
+        tag: { ar: 'تقسيم المنطق إلى دوال متعددة', en: 'Modular Functions Twist' },
+        rule: {
+          ar: 'افصل حساب المجموع/المتوسط وعرض التقرير في دوال مستقلة (Functions) تستدعيها من main().',
+          en: 'Separate calculation and report printing into dedicated Functions called from main().'
+        },
+        edgeCase: {
+          ar: 'اختبر تشغيل الدوال عندما تكون جميع القيم متساوية أو صفرية.',
+          en: 'Test functions when all values are equal or zero.'
+        }
+      },
+      {
+        tag: { ar: 'التحقق الذكي من صحة المدخلات', en: 'Input Validation Twist' },
+        rule: {
+          ar: 'استخدم دو-وايل (do-while) لإعادة طلب الإدخال إذا أدخل المستخدم قيمة خارج النطاق المسموح.',
+          en: 'Use a do-while validation loop to re-prompt whenever the user enters an invalid value.'
+        },
+        edgeCase: {
+          ar: 'اختبر إدخال قيمة غير صالحة أولاً ثم قيمة صحيحة.',
+          en: 'Test entering an invalid value first, then a valid value.'
+        }
+      },
+      {
+        tag: { ar: 'البحث والعدّ داخل المصفوفة', en: 'Array Search & Counter Twist' },
+        rule: {
+          ar: 'استخدم حلقة for مع شرط if لحساب عدد العناصر التي تحقق شرطاً خاصاً (مثل أكبر من 50 أو أقل من 5).',
+          en: 'Use a for loop + if condition to count how many array elements match a special threshold.'
+        },
+        edgeCase: {
+          ar: 'اختبر الحالة التي لا يحقق فيها أي عنصر الشرط المطلوب.',
+          en: 'Test when zero elements match the threshold condition.'
+        }
+      }
+    ];
+
+    function generateDynamicProjectIdea() {
+      const domainIdx = (state.projectCounter - 1 + Math.floor(Math.random() * PROJECT_DOMAINS.length)) % PROJECT_DOMAINS.length;
+      const twistIdx = (state.projectCounter + Math.floor(Math.random() * PROJECT_TWISTS.length)) % PROJECT_TWISTS.length;
+      state.projectCounter++;
+
+      const domain = PROJECT_DOMAINS[domainIdx];
+      const twist = PROJECT_TWISTS[twistIdx];
+
+      const ideaObj = {
+        id: Date.now(),
+        domain,
+        twist,
+        starterCode: `#include <iostream>
+using namespace std;
+
+int calculateTotal(int arr[], int size) {
+    int total = 0;
+    for (int i = 0; i < size; i++) {
+        total += arr[i];
+    }
+    return total;
+}
+
+int main() {
+    const int SIZE = 5;
+    int ${domain.arrayName}[SIZE] = {${domain.defaultVal}, 40, 25, 60, 30};
+
+    int total = calculateTotal(${domain.arrayName}, SIZE);
+    cout << "Total = " << total << endl;
+    cout << "Average = " << (double)total / SIZE << endl;
+
+    return 0;
+}`
+      };
+
+      state.currentProjectIdea = ideaObj;
+      localStorage.setItem(LS_KEYS.lastProject, JSON.stringify(ideaObj));
+      renderProjectIdeaView();
+    }
+
+    function renderProjectIdeaView() {
+      const lang = state.lang;
+      const t = I18N[lang];
+      const lockBanner = document.getElementById('proj-lock-banner');
+      const cardContainer = document.getElementById('generated-project-card');
+
+      if (!canAccessCapstone()) {
+        lockBanner.classList.remove('hidden');
+        cardContainer.classList.add('hidden');
+        return;
+      }
+
+      lockBanner.classList.add('hidden');
+      cardContainer.classList.remove('hidden');
+
+      if (!state.currentProjectIdea) {
+        generateDynamicProjectIdea();
+        return;
+      }
+
+      const { domain, twist, starterCode } = state.currentProjectIdea;
+
+      const labels = lang === 'ar' ? {
+        overview: 'فكرة المشروع',
+        twistTitle: 'الآلية المتغيرة في هذه النسخة',
+        edgeTitle: 'حالة اختبار مهمة (Edge Case)',
+        conceptsTitle: 'مفاهيم C++ المطلوبة',
+        skeletonTitle: 'كود بداية جاهز للنسخ في Code::Blocks'
+      } : {
+        overview: 'Project Brief',
+        twistTitle: 'Dynamic Mechanic Twist',
+        edgeTitle: 'Key Edge Case to Test',
+        conceptsTitle: 'C++ Concepts Applied',
+        skeletonTitle: 'Starter Code Skeleton for Code::Blocks'
+      };
+
+      cardContainer.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="t-bg-subtle rounded-2xl p-5 border t-border space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold t-badge">${labels.overview}</span>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-400">${twist.tag[lang]}</span>
+            </div>
+            <h3 class="text-xl font-black">${domain.title[lang]}</h3>
+            <p class="text-xs sm:text-sm t-text-secondary leading-relaxed">${domain.desc[lang]}</p>
+
+            <div class="p-3.5 rounded-xl t-bg-card border t-border space-y-1">
+              <div class="text-xs font-extrabold t-accent-text">${labels.twistTitle}</div>
+              <p class="text-xs sm:text-sm leading-relaxed">${twist.rule[lang]}</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl t-bg-card border t-border space-y-1">
+              <div class="text-xs font-extrabold text-amber-400">${labels.edgeTitle}</div>
+              <p class="text-xs sm:text-sm leading-relaxed">${twist.edgeCase[lang]}</p>
+            </div>
+
+            <div class="space-y-1.5 pt-1">
+              <div class="text-xs font-extrabold t-text-secondary">${labels.conceptsTitle}</div>
+              <div class="flex flex-wrap gap-1.5 ltr-strict">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-sky-400 text-xs font-bold code-font">iostream</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-sky-400 text-xs font-bold code-font">if / else</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-sky-400 text-xs font-bold code-font">for / while</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-sky-400 text-xs font-bold code-font">Functions</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-sky-400 text-xs font-bold code-font">Arrays</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs sm:text-sm font-extrabold t-text-secondary">${labels.skeletonTitle}</span>
+              <button onclick="copyToClipboard(state.currentProjectIdea.starterCode)" class="px-3 py-1.5 rounded-lg t-bg-subtle border t-border text-xs font-bold hover:opacity-80 transition flex items-center gap-1.5">
+                <i class="fa-regular fa-copy"></i>
+                <span>${t.copyCode}</span>
+              </button>
+            </div>
+            <div class="cpp-box rounded-2xl p-4 sm:p-5 overflow-x-auto h-full max-h-[380px]">
+              <pre class="text-xs sm:text-sm leading-relaxed"><code>${highlightCpp(starterCode)}</code></pre>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ------------------------------------------------------------------------
+       7. CODE::BLOCKS ANNOTATIONS, WIZARD STEPS & SHORTCUTS
+       ------------------------------------------------------------------------ */
+    const IDE_PINS = {
+      1: {
+        title: { ar: '1. نافذة Management (شجرة المشروع)', en: '1. Management Panel (Project Tree)' },
+        desc: { ar: 'تعرض ملفات المشروع. ستجد الكود داخل مجلد Sources في ملف main.cpp.', en: 'Lists project files. Your C++ source lives under Sources in main.cpp.' }
+      },
+      2: {
+        title: { ar: '2. محرر الكود (Code Editor)', en: '2. Code Editor' },
+        desc: { ar: 'مساحة كتابة الكود مع تلوين الكلمات وأرقام الأسطر لتسهيل القراءة.', en: 'Main code area featuring syntax highlighting and line numbers.' }
+      },
+      3: {
+        title: { ar: '3. أزرار Build و Run و Build & Run (F9)', en: '3. Build, Run & Build & Run (F9)' },
+        desc: { ar: 'Build يترجم الكود، Run يشغل البرنامج، و Build & Run (F9) ينفذهما معاً.', en: 'Build compiles, Run executes, and Build & Run (F9) does both in one step.' }
+      },
+      4: {
+        title: { ar: '4. نافذة Build Messages / Logs', en: '4. Build Messages & Logs' },
+        desc: { ar: 'تُظهر أخطاء الترجمة ورقم السطر؛ انقر نقراً مزدوجاً على الخطأ للانتقال إليه.', en: 'Shows compile errors and line numbers; double-click an error to jump to its line.' }
+      },
+      5: {
+        title: { ar: '5. شاشة المخرجات (Console Window)', en: '5. Console Output Window' },
+        desc: { ar: 'النافذة السوداء التي تعرض مخرجات البرنامج وتستقبل إدخال المستخدم.', en: 'The terminal window displaying output and accepting user input.' }
+      }
+    };
+
+    const WIZARD_STEPS = [
+      { n: '1', t: { ar: 'File → New → Project...', en: 'File → New → Project...' }, d: { ar: 'افتح معالج المشاريع من القائمة العلوية.', en: 'Launch the project wizard from the top menu.' } },
+      { n: '2', t: { ar: 'Console application', en: 'Console application' }, d: { ar: 'اختر قالب Console application ثم اضغط Go.', en: 'Pick Console application and click Go.' } },
+      { n: '3', t: { ar: 'اختر ++C', en: 'Select C++' }, d: { ar: 'تأكد من اختيار C++ وليس C ثم اضغط Next.', en: 'Choose C++ (not C) and click Next.' } },
+      { n: '4', t: { ar: 'اسم المشروع بالإنجليزية', en: 'English Project Title' }, d: { ar: 'اكتب اسماً إنجليزياً بدون مسافات واختر مجلد الحفظ.', en: 'Enter an English project name without spaces and pick a folder.' } },
+      { n: '5', t: { ar: 'مترجم GNU GCC', en: 'GNU GCC Compiler' }, d: { ar: 'اترك المترجم على GNU GCC Compiler واضغط Finish.', en: 'Keep GNU GCC Compiler selected and click Finish.' } },
+      { n: '6', t: { ar: 'افتح main.cpp واضغط F9', en: 'Open main.cpp & Press F9' }, d: { ar: 'افتح Sources ثم main.cpp واضغط F9 للتشغيل.', en: 'Open Sources → main.cpp and press F9 to run.' } }
+    ];
+
+    const SHORTCUTS = [
+      { keys: 'F9', ar: 'ترجمة وتشغيل (Build & Run)', en: 'Build & Run' },
+      { keys: 'Ctrl + F9', ar: 'ترجمة وفحص الأخطاء فقط (Build)', en: 'Build only' },
+      { keys: 'Ctrl + F10', ar: 'تشغيل آخر نسخة مترجمة (Run)', en: 'Run last build' },
+      { keys: 'Ctrl + S', ar: 'حفظ الملف الحالي', en: 'Save file' },
+      { keys: 'Ctrl + Space', ar: 'الإكمال التلقائي للكود', en: 'Auto-complete' },
+      { keys: 'F2', ar: 'إظهار/إخفاء نافذة Logs والأخطاء', en: 'Toggle Logs panel' }
+    ];
+
+    /* ------------------------------------------------------------------------
+       8. SYNTAX HIGHLIGHTER, CLIPBOARD & TOAST
+       ------------------------------------------------------------------------ */
+    function highlightCpp(codeStr) {
+      let s = codeStr
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      s = s.replace(/(\/\/.*)/g, '<span class="tok-comment">$1</span>');
+      s = s.replace(/(".*?")/g, '<span class="tok-string">$1</span>');
+      s = s.replace(/(#include)/g, '<span class="tok-preproc">$1</span>');
+      s = s.replace(/(&lt;iostream&gt;|&lt;string&gt;)/g, '<span class="tok-header">$1</span>');
+      const kw = ['using', 'namespace', 'std', 'return', 'if', 'else', 'switch', 'case', 'default', 'break', 'continue', 'for', 'while', 'do', 'const', 'true', 'false'];
+      s = s.replace(new RegExp(`\\b(${kw.join('|')})\\b`, 'g'), '<span class="tok-keyword">$1</span>');
+      const tp = ['int', 'double', 'float', 'char', 'string', 'bool', 'void'];
+      s = s.replace(new RegExp(`\\b(${tp.join('|')})\\b`, 'g'), '<span class="tok-type">$1</span>');
+      s = s.replace(/\b(cout|cin|endl)\b/g, '<span class="tok-io">$1</span>');
+      return s;
+    }
+
+    function copyToClipboard(text) {
+      const el = document.createElement('textarea');
+      el.value = text;
+      el.style.position = 'fixed';
+      el.style.opacity = '0';
+      document.body.appendChild(el);
+      el.select();
+      try {
+        document.execCommand('copy');
+        showToast(I18N[state.lang].copiedToast);
+      } catch (e) {
+        console.error(e);
+      }
+      document.body.removeChild(el);
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 2400);
+    }
+
+    /* ------------------------------------------------------------------------
+       9. THEME, LANGUAGE & VIEW NAVIGATION
+       ------------------------------------------------------------------------ */
+    function setTheme(theme) {
+      state.theme = theme;
+      localStorage.setItem(LS_KEYS.theme, theme);
+      document.documentElement.setAttribute('data-theme', theme);
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        if (btn.dataset.themeBtn === theme) {
+          btn.classList.add('t-accent-bg', 'shadow-sm');
+        } else {
+          btn.classList.remove('t-accent-bg', 'shadow-sm');
+        }
+      });
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      localStorage.setItem(LS_KEYS.lang, state.lang);
+      applyAllTranslations();
+    }
+
+    function switchView(viewId) {
+      ['view-roadmap', 'view-lesson', 'view-final-exam', 'view-project-lab'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== `view-${viewId}`);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (viewId === 'roadmap') renderRoadmapAndCapstone();
+      if (viewId === 'final-exam') renderFinalExam();
+      if (viewId === 'project-lab') renderProjectIdeaView();
+    }
+
+    function togglePracticeUnlock() {
+      state.practiceUnlock = !state.practiceUnlock;
+      localStorage.setItem(LS_KEYS.practiceUnlock, String(state.practiceUnlock));
+      applyAllTranslations();
+    }
+
+    function enablePracticeAndRefreshExam() {
+      state.practiceUnlock = true;
+      localStorage.setItem(LS_KEYS.practiceUnlock, 'true');
+      applyAllTranslations();
+      renderFinalExam();
+    }
+
+    function enablePracticeAndRefreshProject() {
+      state.practiceUnlock = true;
+      localStorage.setItem(LS_KEYS.practiceUnlock, 'true');
+      generateDynamicProjectIdea();
+      applyAllTranslations();
+    }
+
+    function resetAllProgress() {
+      state.completedModules = [];
+      state.practiceUnlock = false;
+      state.examBestScore = null;
+      state.moduleQuizAnswers = {};
+      state.finalExamAnswers = {};
+      localStorage.setItem(LS_KEYS.completed, '[]');
+      localStorage.setItem(LS_KEYS.practiceUnlock, 'false');
+      localStorage.removeItem(LS_KEYS.examBest);
+      applyAllTranslations();
+      showToast(I18N[state.lang].resetToast);
+    }
+
+    /* ------------------------------------------------------------------------
+       10. RENDERING FUNCTIONS
+       ------------------------------------------------------------------------ */
+    function applyAllTranslations() {
+      const lang = state.lang;
+      const t = I18N[lang];
+      const isAr = lang === 'ar';
+
+      document.documentElement.setAttribute('lang', lang);
+      document.documentElement.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+
+      document.getElementById('brand-title').textContent = t.brandTitle;
+      document.getElementById('brand-subtitle').textContent = t.brandSubtitle;
+      document.getElementById('nav-progress-label').textContent = t.navProgressLabel;
+      document.getElementById('btn-shortcuts-text').textContent = t.btnShortcuts;
+      document.getElementById('lang-toggle-label').textContent = t.langToggle;
+
+      document.querySelector('[data-i18n="themeDark"]').textContent = t.themeDark;
+      document.querySelector('[data-i18n="themeLight"]').textContent = t.themeLight;
+      document.querySelector('[data-i18n="themeColorful"]').textContent = t.themeColorful;
+      document.querySelector('[data-i18n="themeMinimal"]').textContent = t.themeMinimal;
+
+      document.getElementById('hero-badge').innerHTML = `<i class="fa-solid fa-layer-group"></i> ${t.heroBadge}`;
+      document.getElementById('hero-title').innerHTML = t.heroTitle;
+      document.getElementById('hero-desc').textContent = t.heroDesc;
+      document.getElementById('hero-start-btn').querySelector('span').textContent = t.heroStartBtn;
+      document.getElementById('hero-exam-btn').querySelector('span').textContent = t.heroExamBtn;
+      document.getElementById('hero-project-btn').querySelector('span').textContent = t.heroProjectBtn;
+
+      document.getElementById('roadmap-heading').querySelector('span').textContent = t.roadmapHeading;
+      document.getElementById('roadmap-subheading').textContent = t.roadmapSubheading;
+      document.getElementById('practice-unlock-btn').querySelector('span').textContent = t.practiceUnlockBtn(state.practiceUnlock);
+      document.getElementById('reset-progress-btn').querySelector('span').textContent = t.resetProgressBtn;
+
+      // Capstone Cards Text
+      document.getElementById('exam-card-badge').textContent = t.examCardBadge;
+      document.getElementById('exam-card-title').querySelector('span').textContent = t.examCardTitle;
+      document.getElementById('exam-card-desc').textContent = t.examCardDesc;
+      document.getElementById('exam-card-cta').querySelector('span').textContent = t.examCtaOpen;
+
+      document.getElementById('project-card-badge').textContent = t.projectCardBadge;
+      document.getElementById('project-card-title').querySelector('span').textContent = t.projectCardTitle;
+      document.getElementById('project-card-desc').textContent = t.projectCardDesc;
+      document.getElementById('project-card-cta').querySelector('span').textContent = t.projectCtaOpen;
+
+      // IDE Simulator Text
+      document.getElementById('ide-badge').textContent = t.ideBadge;
+      document.getElementById('ide-title').innerHTML = t.ideTitle;
+      document.getElementById('ide-subtitle').textContent = t.ideSubtitle;
+      document.getElementById('tab-ide-workspace').textContent = t.tabWorkspace;
+      document.getElementById('tab-ide-newproject').textContent = t.tabNewProject;
+
+      // Lesson & Exam & Lab Labels
+      document.getElementById('btn-back-roadmap').textContent = t.btnBackRoadmap;
+      document.getElementById('back-arrow-icon').className = isAr ? 'fa-solid fa-arrow-right' : 'fa-solid fa-arrow-left';
+      document.getElementById('lesson-concept-heading').querySelector('span').textContent = t.conceptHeading;
+      document.getElementById('lesson-fullcode-label').querySelector('span').textContent = t.fullCodeLabel;
+      document.querySelectorAll('[data-i18n="copyCode"]').forEach(el => el.textContent = t.copyCode);
+      document.getElementById('keywords-section-title').querySelector('span').textContent = t.keywordsTitle;
+      document.getElementById('keywords-section-sub').textContent = t.keywordsSub;
+      document.getElementById('quiz-badge').textContent = t.quizBadge;
+      document.getElementById('quiz-heading').textContent = t.quizHeading;
+      document.getElementById('quiz-subheading').textContent = t.quizSubheading;
+
+      document.getElementById('exam-back-btn').textContent = t.btnBackRoadmap;
+      document.getElementById('final-exam-badge').textContent = t.finalExamBadge;
+      document.getElementById('final-exam-title').textContent = t.finalExamTitle;
+      document.getElementById('final-exam-desc').textContent = t.finalExamDesc;
+      document.getElementById('exam-lock-title').querySelector('span').textContent = t.examLockTitle;
+      document.getElementById('exam-lock-desc').textContent = t.examLockDesc;
+      document.getElementById('exam-unlock-now-btn').querySelector('span').textContent = t.examUnlockNowBtn;
+
+      document.getElementById('proj-back-btn').textContent = t.btnBackRoadmap;
+      document.getElementById('proj-lab-badge').textContent = t.projLabBadge;
+      document.getElementById('proj-lab-title').textContent = t.projLabTitle;
+      document.getElementById('proj-lab-desc').textContent = t.projLabDesc;
+      document.getElementById('proj-lock-title').querySelector('span').textContent = t.projLockTitle;
+      document.getElementById('proj-lock-desc').textContent = t.projLockDesc;
+      document.getElementById('proj-unlock-now-btn').querySelector('span').textContent = t.projUnlockNowBtn;
+      document.getElementById('proj-generate-btn').querySelector('span').textContent = t.generateNewIdeaBtn;
+      document.getElementById('modal-shortcuts-title').querySelector('span').textContent = t.shortcutsTitle;
+
+      renderRoadmapAndCapstone();
+      switchIdeTab(state.currentIdeTab);
+      selectIdeAnnotation(state.selectedIdePin);
+      renderWizardSteps();
+      renderShortcuts();
+
+      if (!document.getElementById('view-lesson').classList.contains('hidden')) {
+        renderLesson(state.currentModuleIndex, false);
+      }
+      if (!document.getElementById('view-final-exam').classList.contains('hidden')) {
+        renderFinalExam();
+      }
+      if (!document.getElementById('view-project-lab').classList.contains('hidden')) {
+        renderProjectIdeaView();
+      }
+    }
+
+    function renderRoadmapAndCapstone() {
+      const lang = state.lang;
+      const t = I18N[lang];
+      const doneCount = state.completedModules.length;
+      const pct = Math.round((doneCount / MODULES.length) * 100);
+
+      document.getElementById('nav-progress-percent').textContent = `${pct}%`;
+      document.getElementById('nav-progress-bar').style.width = `${pct}%`;
+      document.getElementById('hero-progress-text').textContent = t.heroProgressText(doneCount, MODULES.length);
+      document.getElementById('hero-progress-pct').textContent = `${pct}%`;
+      document.getElementById('hero-progress-bar').style.width = `${pct}%`;
+
+      const container = document.getElementById('tiered-roadmap-container');
+      container.innerHTML = DIFFICULTY_TIERS.map(tier => {
+        const tierModules = tier.moduleIds.map(id => MODULES[id]);
+        return `
+          <div class="t-bg-card rounded-3xl p-5 sm:p-6 border ${tier.borderAccent} space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b t-border pb-3">
+              <div>
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold ${tier.badgeColor} inline-block mb-1">${tier.title[lang]}</span>
+                <p class="text-xs sm:text-sm t-text-secondary">${tier.subtitle[lang]}</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${tierModules.map(mod => {
+                const isDone = state.completedModules.includes(mod.id);
+                return `
+                  <div onclick="openModule(${mod.id})" class="elevated-card rounded-2xl p-5 cursor-pointer flex flex-col justify-between gap-4">
+                    <div class="space-y-2.5">
+                      <div class="flex items-center justify-between">
+                        <div class="w-10 h-10 rounded-xl ${isDone ? 'bg-emerald-500/20 text-emerald-400' : 't-badge'} flex items-center justify-center text-base font-bold">
+                          <i class="fa-solid ${mod.icon}"></i>
+                        </div>
+                        ${isDone
+                          ? `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-400">${t.completedBadge}</span>`
+                          : `<span class="text-xs font-extrabold t-text-muted">#0${mod.id + 1}</span>`
+                        }
+                      </div>
+                      <h5 class="font-extrabold text-sm sm:text-base leading-snug">${mod.title[lang]}</h5>
+                      <p class="text-xs t-text-secondary leading-relaxed">${mod.shortDesc[lang]}</p>
+                    </div>
+                    <div class="pt-3 border-t t-border flex items-center justify-between text-xs font-extrabold t-accent-text">
+                      <span>${isDone ? t.reviewLessonBtn : t.startLessonBtn}</span>
+                      <i class="fa-solid ${lang === 'ar' ? 'fa-arrow-left' : 'fa-arrow-right'}"></i>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Detailed Level Deep-Dive & Mastery Guide inside Roadmap Tier -->
+            <details class="t-bg-subtle rounded-2xl border t-border p-4 sm:p-5 group">
+              <summary class="cursor-pointer font-extrabold text-xs sm:text-sm t-accent-text flex items-center justify-between gap-2 list-none">
+                <span class="flex items-center gap-2">
+                  <i class="fa-solid fa-book-open-reader"></i>
+                  <span>${lang === 'ar' ? `شرح تفصيلي ودليل إتقان ${tier.title.ar}` : `Comprehensive Deep-Dive & Mastery Guide — ${tier.title.en}`}</span>
+                </span>
+                <i class="fa-solid fa-chevron-down transition-transform group-open:rotate-180"></i>
+              </summary>
+              <div class="pt-4">
+                ${buildLevelDeepDiveHtml(tier, lang)}
+              </div>
+            </details>
+          </div>
+        `;
+      }).join('');
+
+      // Capstone Cards Status
+      const unlocked = canAccessCapstone();
+      const rem = MODULES.length - doneCount;
+
+      const examSt = document.getElementById('exam-status-badge');
+      const examCta = document.getElementById('exam-card-cta');
+      document.getElementById('exam-card-meta').textContent = unlocked
+        ? (state.examBestScore !== null ? `${t.examUnlockedMeta} (${lang === 'ar' ? 'أفضل نتيجة' : 'Best'}: ${state.examBestScore}/10)` : t.examUnlockedMeta)
+        : t.examLockedMeta(rem);
+
+      if (unlocked) {
+        examSt.textContent = t.unlockedPill;
+        examSt.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-400';
+        examCta.className = 'w-full py-3.5 px-5 rounded-xl font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-md t-accent-bg hover:opacity-95';
+      } else {
+        examSt.textContent = t.lockedPill;
+        examSt.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-400';
+        examCta.className = 'w-full py-3.5 px-5 rounded-xl font-extrabold text-sm transition flex items-center justify-center gap-2 border t-border t-bg-subtle hover:opacity-90';
+      }
+
+      const projSt = document.getElementById('project-status-badge');
+      const projCta = document.getElementById('project-card-cta');
+      document.getElementById('project-card-meta').textContent = unlocked ? t.projectUnlockedMeta : t.projectLockedMeta;
+
+      if (unlocked) {
+        projSt.textContent = t.unlockedPill;
+        projSt.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-400';
+        projCta.className = 'w-full py-3.5 px-5 rounded-xl font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-md bg-emerald-500 text-slate-950 hover:opacity-95';
+      } else {
+        projSt.textContent = t.lockedPill;
+        projSt.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-400';
+        projCta.className = 'w-full py-3.5 px-5 rounded-xl font-extrabold text-sm transition flex items-center justify-center gap-2 border t-border t-bg-subtle hover:opacity-90';
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       11. MODULE LESSON & QUIZ RENDERING
+       ------------------------------------------------------------------------ */
+    function buildLevelDeepDiveHtml(tier, lang) {
+      const dd = tier.deepDive;
+      const copyLabel = I18N[lang].copyCode;
+
+      return `
+        <div class="t-bg-card rounded-2xl border ${tier.borderAccent} p-5 sm:p-6 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b t-border pb-3">
+            <div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${tier.badgeColor} inline-block mb-1">${tier.title[lang]}</span>
+              <h4 class="text-base sm:text-lg font-black">
+                ${lang === 'ar' ? 'دليل التعمّق والإتقان الشامل للمستوى' : 'Level Deep-Dive & Mastery Guide'}
+              </h4>
+            </div>
+          </div>
+
+          <!-- 1. Focus & Mental Model -->
+          <div class="t-bg-subtle rounded-2xl p-4 sm:p-5 border t-border space-y-2">
+            <h5 class="font-extrabold text-xs sm:text-sm t-accent-text flex items-center gap-2">
+              <i class="fa-solid fa-compass"></i>
+              <span>${dd.focusTitle[lang]}</span>
+            </h5>
+            <p class="text-xs sm:text-sm leading-relaxed">${dd.focusBody[lang]}</p>
+          </div>
+
+          <!-- 2. Practical Rules & 5. Readiness Checklist -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="t-bg-subtle rounded-2xl p-4 sm:p-5 border t-border space-y-2.5">
+              <h5 class="font-extrabold text-xs sm:text-sm text-amber-400 flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>${dd.rulesTitle[lang]}</span>
+              </h5>
+              <ul class="space-y-2 text-xs sm:text-sm">
+                ${dd.rules.map(r => `
+                  <li class="flex items-start gap-2 leading-relaxed">
+                    <i class="fa-solid fa-check-double text-amber-400 mt-1 shrink-0"></i>
+                    <span>${r[lang]}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="t-bg-subtle rounded-2xl p-4 sm:p-5 border t-border space-y-2.5">
+              <h5 class="font-extrabold text-xs sm:text-sm text-emerald-400 flex items-center gap-2">
+                <i class="fa-solid fa-list-check"></i>
+                <span>${dd.checklistTitle[lang]}</span>
+              </h5>
+              <ul class="space-y-2 text-xs sm:text-sm">
+                ${dd.checklist.map(c => `
+                  <li class="flex items-start gap-2 leading-relaxed">
+                    <i class="fa-regular fa-square-check text-emerald-400 mt-1 shrink-0"></i>
+                    <span>${c[lang]}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <!-- 3. Real-World Mini Use Cases & Patterns -->
+          <div class="space-y-3">
+            <h5 class="font-extrabold text-xs sm:text-sm t-accent-text flex items-center gap-2">
+              <i class="fa-solid fa-diagram-project"></i>
+              <span>${dd.patternsTitle[lang]}</span>
+            </h5>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${dd.patterns.map((p, pIdx) => {
+                const encodedCode = encodeURIComponent(p.code);
+                return `
+                  <div class="t-bg-subtle rounded-2xl p-4 border t-border flex flex-col justify-between gap-3">
+                    <div class="space-y-1.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-extrabold text-xs sm:text-sm">${p.name[lang]}</span>
+                        <button type="button" onclick="copyToClipboard(decodeURIComponent('${encodedCode}'))" class="text-xs px-2.5 py-1 rounded-lg t-bg-card border t-border hover:opacity-80 transition flex items-center gap-1 font-bold">
+                          <i class="fa-regular fa-copy"></i>
+                          <span>${copyLabel}</span>
+                        </button>
+                      </div>
+                      <p class="text-xs t-text-secondary leading-relaxed">${p.desc[lang]}</p>
+                    </div>
+                    <div class="cpp-box rounded-xl p-3 overflow-x-auto">
+                      <pre class="text-xs leading-relaxed"><code>${highlightCpp(p.code)}</code></pre>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- 4. Code::Blocks Workflow Tip -->
+          <div class="rounded-2xl p-4 sm:p-5 border border-sky-500/40 bg-sky-500/10 space-y-1.5">
+            <h5 class="font-extrabold text-xs sm:text-sm t-accent-text flex items-center gap-2">
+              <i class="fa-solid fa-screwdriver-wrench"></i>
+              <span>${dd.ideTipTitle[lang]}</span>
+            </h5>
+            <p class="text-xs sm:text-sm leading-relaxed">${dd.ideTipBody[lang]}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function openModule(modId) {
+      state.currentModuleIndex = modId;
+      state.moduleQuizAnswers = {};
+      switchView('lesson');
+      renderLesson(modId, true);
+    }
+
+    function navigateLesson(delta) {
+      const next = state.currentModuleIndex + delta;
+      if (next >= 0 && next < MODULES.length) {
+        openModule(next);
+      } else if (next >= MODULES.length) {
+        openFinalExam();
+      } else {
+        switchView('roadmap');
+      }
+    }
+
+    function copyLessonMainCode() {
+      copyToClipboard(MODULES[state.currentModuleIndex].mainCode);
+    }
+
+    function renderLesson(idx, resetQuiz = true) {
+      const mod = MODULES[idx];
+      const lang = state.lang;
+      const t = I18N[lang];
+      const tierObj = DIFFICULTY_TIERS.find(tr => tr.id === mod.tier);
+      const isDone = state.completedModules.includes(mod.id);
+
+      document.getElementById('lesson-tier-badge').textContent = tierObj.title[lang];
+      document.getElementById('lesson-tier-badge').className = `px-3 py-1 rounded-full text-xs font-extrabold ${tierObj.badgeColor}`;
+      document.getElementById('lesson-step-badge').textContent = t.stepOf(idx + 1, MODULES.length);
+
+      const pill = document.getElementById('lesson-status-pill');
+      pill.textContent = isDone ? t.statusDone : t.statusActive;
+      pill.className = isDone
+        ? 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-400'
+        : 'px-3 py-1 rounded-full text-xs font-extrabold bg-slate-500/20 t-text-secondary';
+
+      document.getElementById('lesson-icon-box').innerHTML = `<i class="fa-solid ${mod.icon}"></i>`;
+      document.getElementById('lesson-title').textContent = mod.title[lang];
+      document.getElementById('lesson-summary').textContent = mod.shortDesc[lang];
+      document.getElementById('lesson-concept-body').textContent = mod.concept[lang];
+      document.getElementById('lesson-level-deepdive').innerHTML = buildLevelDeepDiveHtml(tierObj, lang);
+      document.getElementById('lesson-main-code').innerHTML = highlightCpp(mod.mainCode);
+      document.getElementById('lesson-main-output').textContent = mod.mainOutput;
+
+      document.getElementById('keyword-cards-grid').innerHTML = mod.keywords.map((kw, kIdx) => `
+        <div class="elevated-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between border-b t-border pb-3">
+              <code class="px-3 py-1 rounded-lg bg-slate-900 text-sky-400 font-bold text-xs sm:text-sm border border-slate-700">${kw.term}</code>
+              <button onclick="copyToClipboard(MODULES[${idx}].keywords[${kIdx}].code)" class="text-xs px-2.5 py-1.5 rounded-lg t-bg-subtle border t-border hover:opacity-80 transition flex items-center gap-1 font-bold">
+                <i class="fa-regular fa-copy"></i>
+                <span>${t.copyCode}</span>
+              </button>
+            </div>
+            <div>
+              <span class="text-xs font-extrabold t-accent-text block">${t.cardWhat}</span>
+              <p class="text-xs sm:text-sm leading-relaxed">${kw.what[lang]}</p>
+            </div>
+            <div>
+              <span class="text-xs font-extrabold text-amber-400 block">${t.cardWhy}</span>
+              <p class="text-xs sm:text-sm t-text-secondary leading-relaxed">${kw.why[lang]}</p>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <span class="text-xs font-extrabold text-emerald-400 block">${t.cardHow}</span>
+            <div class="cpp-box rounded-xl p-3 overflow-x-auto">
+              <pre class="text-xs leading-relaxed"><code>${highlightCpp(kw.code)}</code></pre>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('btn-prev-lesson').style.visibility = idx === 0 ? 'hidden' : 'visible';
+      document.getElementById('txt-prev-lesson').textContent = t.prevLesson;
+      document.getElementById('txt-next-lesson').textContent = idx === MODULES.length - 1 ? t.finishToCapstone : t.nextLesson;
+
+      if (resetQuiz) state.moduleQuizAnswers = {};
+      renderModuleQuiz();
+    }
+
+    function renderModuleQuiz() {
+      const mod = MODULES[state.currentModuleIndex];
+      const lang = state.lang;
+      const t = I18N[lang];
+      const qBox = document.getElementById('quiz-questions-container');
+
+      let correct = 0;
+      Object.keys(state.moduleQuizAnswers).forEach(k => {
+        if (state.moduleQuizAnswers[k] === mod.quiz[k].answer) correct++;
+      });
+      document.getElementById('quiz-score-pill').textContent = `${correct} / ${mod.quiz.length}`;
+
+      qBox.innerHTML = mod.quiz.map((q, qIdx) => {
+        const picked = state.moduleQuizAnswers[qIdx];
+        const answered = picked !== undefined;
+        const ok = picked === q.answer;
+
+        return `
+          <div class="t-bg-subtle rounded-2xl p-5 border t-border space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="t-badge px-2.5 py-0.5 rounded-full text-[11px] font-extrabold">${t.qTypes[q.type]}</span>
+              <span class="text-xs font-bold t-text-muted">Q${qIdx + 1}</span>
+            </div>
+            <p class="font-bold text-sm sm:text-base whitespace-pre-line">${q.q[lang]}</p>
+            <div class="grid grid-cols-1 gap-2">
+              ${q.options.map((opt, oIdx) => {
+                let cls = 't-bg-card border t-border hover:border-sky-500';
+                let ico = '<i class="fa-regular fa-circle t-text-muted"></i>';
+                if (answered) {
+                  if (oIdx === q.answer) {
+                    cls = 'bg-emerald-500/20 border-2 border-emerald-500 text-emerald-300 font-bold';
+                    ico = '<i class="fa-solid fa-circle-check text-emerald-400"></i>';
+                  } else if (oIdx === picked) {
+                    cls = 'bg-red-500/20 border-2 border-red-500 text-red-300';
+                    ico = '<i class="fa-solid fa-circle-xmark text-red-400"></i>';
+                  } else {
+                    cls = 't-bg-card border t-border opacity-60';
+                  }
+                }
+                return `
+                  <button onclick="pickModuleAnswer(${qIdx}, ${oIdx})" ${answered ? 'disabled' : ''} class="w-full p-3 rounded-xl text-xs sm:text-sm transition flex items-center gap-3 text-start ${cls}">
+                    ${ico}
+                    <span>${opt[lang]}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="p-3 rounded-xl text-xs sm:text-sm ${ok ? 'bg-emerald-500/15 border border-emerald-500/40 text-emerald-300' : 'bg-amber-500/15 border border-amber-500/40 text-amber-200'}">
+                <strong class="block mb-0.5">${ok ? t.correctLabel : t.wrongLabel}</strong>
+                <span>${q.explain[lang]}</span>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const banner = document.getElementById('quiz-result-banner');
+      if (Object.keys(state.moduleQuizAnswers).length === mod.quiz.length) {
+        banner.classList.remove('hidden');
+        if (correct >= 3) {
+          if (!state.completedModules.includes(mod.id)) {
+            state.completedModules.push(mod.id);
+            localStorage.setItem(LS_KEYS.completed, JSON.stringify(state.completedModules));
+            renderRoadmapAndCapstone();
+          }
+          banner.className = 'rounded-2xl p-5 border-2 border-emerald-500 bg-emerald-500/15 space-y-2';
+          banner.innerHTML = `
+            <h4 class="font-extrabold text-base text-emerald-400">${t.passBannerTitle}</h4>
+            <p class="text-xs sm:text-sm">${t.passBannerDesc}</p>
+          `;
+        } else {
+          banner.className = 'rounded-2xl p-5 border-2 border-amber-500 bg-amber-500/15 space-y-3';
+          banner.innerHTML = `
+            <h4 class="font-extrabold text-base text-amber-400">${t.failBannerTitle}</h4>
+            <p class="text-xs sm:text-sm">${t.failBannerDesc(mod.reviewTopic[lang])}</p>
+            <button onclick="state.moduleQuizAnswers={};renderModuleQuiz();" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs sm:text-sm">
+              ${t.retryBtn}
+            </button>
+          `;
+        }
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function pickModuleAnswer(qIdx, oIdx) {
+      if (state.moduleQuizAnswers[qIdx] !== undefined) return;
+      state.moduleQuizAnswers[qIdx] = oIdx;
+      renderModuleQuiz();
+    }
+
+    /* ------------------------------------------------------------------------
+       12. COMPREHENSIVE FINAL EXAM RENDERING (10 QUESTIONS)
+       ------------------------------------------------------------------------ */
+    function openFinalExam() {
+      switchView('final-exam');
+    }
+
+    function renderFinalExam() {
+      const lang = state.lang;
+      const t = I18N[lang];
+      const lockBanner = document.getElementById('final-exam-lock-banner');
+      const qContainer = document.getElementById('final-exam-questions');
+      const summaryBox = document.getElementById('final-exam-summary');
+
+      if (!canAccessCapstone()) {
+        lockBanner.classList.remove('hidden');
+        qContainer.innerHTML = '';
+        summaryBox.classList.add('hidden');
+        document.getElementById('exam-live-score').textContent = `0 / ${FINAL_EXAM_QUESTIONS.length}`;
+        return;
+      }
+
+      lockBanner.classList.add('hidden');
+
+      let score = 0;
+      Object.keys(state.finalExamAnswers).forEach(k => {
+        if (state.finalExamAnswers[k] === FINAL_EXAM_QUESTIONS[k].answer) score++;
+      });
+      document.getElementById('exam-live-score').textContent = `${score} / ${FINAL_EXAM_QUESTIONS.length}`;
+
+      qContainer.innerHTML = FINAL_EXAM_QUESTIONS.map((item, idx) => {
+        const picked = state.finalExamAnswers[idx];
+        const answered = picked !== undefined;
+        const ok = picked === item.answer;
+        const tierObj = DIFFICULTY_TIERS.find(tr => tr.id === item.tier);
+
+        return `
+          <div class="t-bg-subtle rounded-2xl p-5 border t-border space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${tierObj.badgeColor}">${tierObj.title[lang]}</span>
+                <span class="t-badge px-2.5 py-0.5 rounded-full text-[11px] font-extrabold">${t.qTypes[item.type]}</span>
+              </div>
+              <span class="text-xs font-extrabold t-text-muted">#${idx + 1}</span>
+            </div>
+            <p class="font-bold text-sm sm:text-base code-font">${item.q[lang]}</p>
+            <div class="grid grid-cols-1 gap-2">
+              ${item.options.map((opt, oIdx) => {
+                let cls = 't-bg-card border t-border hover:border-sky-500';
+                if (answered) {
+                  if (oIdx === item.answer) cls = 'bg-emerald-500/20 border-2 border-emerald-500 text-emerald-300 font-bold';
+                  else if (oIdx === picked) cls = 'bg-red-500/20 border-2 border-red-500 text-red-300';
+                  else cls = 't-bg-card border t-border opacity-60';
+                }
+                return `
+                  <button onclick="pickFinalExamAnswer(${idx}, ${oIdx})" ${answered ? 'disabled' : ''} class="w-full p-3 rounded-xl text-xs sm:text-sm transition text-start ${cls}">
+                    ${opt[lang]}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${answered ? `
+              <div class="p-3 rounded-xl text-xs sm:text-sm ${ok ? 'bg-emerald-500/15 border border-emerald-500/40 text-emerald-300' : 'bg-amber-500/15 border border-amber-500/40 text-amber-200'}">
+                <strong>${ok ? t.correctLabel : t.wrongLabel}</strong> — ${item.explain[lang]}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      if (Object.keys(state.finalExamAnswers).length === FINAL_EXAM_QUESTIONS.length) {
+        if (state.examBestScore === null || score > state.examBestScore) {
+          state.examBestScore = score;
+          localStorage.setItem(LS_KEYS.examBest, JSON.stringify(score));
+        }
+        const pct = (score / FINAL_EXAM_QUESTIONS.length) * 100;
+        const passed = pct >= 70;
+        summaryBox.classList.remove('hidden');
+        summaryBox.className = `rounded-2xl p-6 border-2 space-y-3 ${passed ? 'border-emerald-500 bg-emerald-500/15' : 'border-amber-500 bg-amber-500/15'}`;
+        summaryBox.innerHTML = `
+          <h4 class="text-lg font-black ${passed ? 'text-emerald-400' : 'text-amber-400'}">
+            ${lang === 'ar'
+              ? (passed ? `مبروك! اجتزت الامتحان الشامل بنتيجة ${score} من 10 (${pct}%) 🎉` : `نتيجتك ${score} من 10 (${pct}%) — يُنصح بمراجعة الأقسام وإعادة المحاولة`)
+              : (passed ? `Congratulations! You passed the Final Exam with ${score}/10 (${pct}%) 🎉` : `You scored ${score}/10 (${pct}%) — Review modules and retry`)
+            }
+          </h4>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button onclick="state.finalExamAnswers={};renderFinalExam();" class="px-4 py-2 rounded-xl t-bg-card border t-border font-extrabold text-xs sm:text-sm">
+              ${t.retryBtn}
+            </button>
+            <button onclick="openProjectGenerator()" class="px-5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs sm:text-sm">
+              ${t.projectCtaOpen}
+            </button>
+          </div>
+        `;
+      } else {
+        summaryBox.classList.add('hidden');
+      }
+    }
+
+    function pickFinalExamAnswer(qIdx, oIdx) {
+      if (state.finalExamAnswers[qIdx] !== undefined) return;
+      state.finalExamAnswers[qIdx] = oIdx;
+      renderFinalExam();
+    }
+
+    /* ------------------------------------------------------------------------
+       13. DYNAMIC PROJECT VIEW, IDE SIMULATOR & SHORTCUTS MODAL
+       ------------------------------------------------------------------------ */
+    function openProjectGenerator() {
+      switchView('project-lab');
+      if (canAccessCapstone() && !state.currentProjectIdea) {
+        generateDynamicProjectIdea();
+      }
+    }
+
+    function switchIdeTab(tab) {
+      state.currentIdeTab = tab;
+      const ws = document.getElementById('ide-tab-workspace');
+      const np = document.getElementById('ide-tab-newproject');
+      const b1 = document.getElementById('tab-ide-workspace');
+      const b2 = document.getElementById('tab-ide-newproject');
+      if (tab === 'workspace') {
+        ws.classList.remove('hidden');
+        np.classList.add('hidden');
+        b1.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition t-accent-bg';
+        b2.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition t-text-secondary';
+      } else {
+        ws.classList.add('hidden');
+        np.classList.remove('hidden');
+        b2.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition t-accent-bg';
+        b1.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition t-text-secondary';
+      }
+    }
+
+    function selectIdeAnnotation(pin) {
+      state.selectedIdePin = pin;
+      const lang = state.lang;
+      const info = IDE_PINS[pin];
+      for (let i = 1; i <= 5; i++) {
+        const el = document.getElementById(`ide-zone-${i}`);
+        if (el) el.classList.toggle('ring-2', i === pin);
+        if (el) el.classList.toggle('ring-red-500', i === pin);
+      }
+      document.querySelectorAll('.ide-pill-btn').forEach(btn => {
+        const active = Number(btn.dataset.pin) === pin;
+        btn.classList.toggle('bg-red-600', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-red-600', active);
+      });
+      document.getElementById('ide-annotation-detail').innerHTML = `
+        <h4 class="font-black text-base t-accent-text">${info.title[lang]}</h4>
+        <p class="text-xs sm:text-sm leading-relaxed">${info.desc[lang]}</p>
+      `;
+    }
+
+    function renderWizardSteps() {
+      const lang = state.lang;
+      document.getElementById('new-project-steps-grid').innerHTML = WIZARD_STEPS.map(s => `
+        <div class="t-bg-subtle rounded-2xl p-4 border t-border space-y-1.5">
+          <span class="px-2.5 py-0.5 rounded-lg t-accent-bg font-extrabold text-xs ltr-strict">STEP ${s.n}</span>
+          <h5 class="font-extrabold text-sm">${s.t[lang]}</h5>
+          <p class="text-xs t-text-secondary leading-relaxed">${s.d[lang]}</p>
+        </div>
+      `).join('');
+    }
+
+    function toggleShortcutsModal(open) {
+      document.getElementById('shortcuts-modal').classList.toggle('hidden', !open);
+    }
+
+    function renderShortcuts() {
+      const lang = state.lang;
+      document.getElementById('shortcuts-list').innerHTML = SHORTCUTS.map(sc => `
+        <div class="t-bg-subtle p-3.5 rounded-xl border t-border flex items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-semibold">${sc[lang]}</span>
+          <kbd class="px-2.5 py-1 rounded-lg bg-slate-900 text-sky-400 border border-slate-700 text-xs font-bold shrink-0">${sc.keys}</kbd>
+        </div>
+      `).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       14. INIT
+       ------------------------------------------------------------------------ */
+    window.addEventListener('DOMContentLoaded', () => {
+      setTheme(state.theme);
+      applyAllTranslations();
+    });
+  </script>
+</body>
+</html>
